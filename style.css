@@ -12,7 +12,7 @@ button,input,textarea{font:inherit;color:inherit}
 .btn:hover{border-color:var(--pri)}.btn.p{background:var(--pri);border-color:var(--pri);color:var(--on)}.btn.g{background:none;border-color:transparent;color:var(--pri)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.row>.btn{flex:1;min-width:110px}
 :focus-visible{outline:3px solid var(--pri);outline-offset:2px}
-textarea,input[type=text]{width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
+textarea,input[type=text],input[type=time],input[type=file]{width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card)}
 textarea{resize:none;min-height:56px}.cw{display:flex;gap:8px;align-items:flex-end}
 .send{width:52px;height:52px;border-radius:50%;border:0;background:var(--pri);color:var(--on);font-size:1.5em;font-weight:700;cursor:pointer;flex:none}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.chips button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
