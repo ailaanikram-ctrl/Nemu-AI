@@ -1,31 +1,33 @@
-# Nemu: tell it once, start when it matters
+# Nemu Next (blueprint build)
 
-## Run it
-Open `index.html` with any static server (`python3 -m http.server 8080`). Everything works offline; tasks stay on the device.
+Built from `Nemu Master Functional Blueprint v1.0`. Separate from the live `nemu/` app, which keeps working untouched.
 
-## Put it online (GitHub Pages)
-1. Push this folder to a GitHub repo (branch `main`).
-2. Settings > Pages > Source: GitHub Actions. The workflow publishes only the app files, never `supabase/`.
+## How to run
+`npm test` runs 20 tests with Node 22.18+ (TypeScript runs directly, no install needed). `npm run typecheck` needs `tsc`.
+This build was made offline, so Vite, React, Dexie, Zod and Vitest are **not installed yet**. The core has no dependencies. `tests/node-shim.d.ts` stands in for `@types/node`; delete it after `npm i -D @types/node`.
 
-## Optional: AI reading (Supabase function)
-1. `supabase functions deploy api`
-2. `supabase secrets set --env-file supabase/.env` (copy `.env.example` first).
-3. In `app.js` set `AI_URL` to `https://YOUR-PROJECT.supabase.co/functions/v1/api` and `AI_KEY` to your public anon key.
-The function only turns one message into one task, never invents dates or links, and allows 20 requests a minute per address. If it fails, the offline reader still works.
+## Implementation plan (blueprint section 23.2)
+| Phase | Scope | Status |
+|---|---|---|
+| 1 Foundation | domain schemas, trust-zone storage, repositories, outbox, migrations, backup/import, Result errors | **Done and tested (20 tests, typecheck clean)** except the IndexedDB adapter |
+| 1b | `IndexedDbDatabase` (same `Database` interface) | Not built. Needs a browser to test |
+| 2 Commitment Core | offline interpreter, capture confirmation, duplicate detector, steps UI, Today/Inbox/Tasks | Next |
+| 3 Deterministic intelligence | deadline engine, priority stages, DecisionSnapshot, startability, recovery | Not started |
+| 4 Calendar and planning | events, work blocks, free slots, Plan compiler, approval, undo | Not started |
+| 5 Wellbeing | vault UI, check-ins, capacity suggestion, Recovery Mode, safety route | Not started |
+| 6 Qwen | protected server client, constitution, schemas, validation | Not started |
+| 7 Sync | outbox sender, cursors, conflict UI, Web Locks | Not started |
+| 8 Teams | workspaces, roles, projection, audit | Not started |
+| 9 External | calendar, availability, approved writes | Not started |
 
-## Optional: database
-Run `supabase/schema.sql` in the SQL Editor. Sync from the app is not built yet.
+## What Phase 1 enforces (and the tests prove)
+- Raw capture is saved before interpretation, and its original text can never be edited.
+- A transaction runs in one trust zone. Team code cannot read or write the Wellbeing Vault (`zone_violation`).
+- A data change and its outbox mutation commit together or not at all.
+- No stored priority score: unknown fields are rejected. Date-only deadlines cannot carry an invented time.
+- Stale edits fail with `version_conflict`. Deletes are recoverable tombstones.
+- Backup leaves wellbeing out unless that separate consent is given. A corrupt file imports nothing. Re-importing is safe.
+- Migrations run once, roll back on failure, and block downgrades.
 
-## Rules
-Never commit `supabase/.env`. Never paste an API key into the app.
-
-## Reminders when the app is closed
-1. Supabase > Authentication > Sign In / Providers: turn on **Allow anonymous sign-ins**.
-2. Database > Extensions: enable `pg_cron` and `pg_net`. Run `supabase/schema.sql`, then `supabase/schema-push.sql` (replace the 2 placeholders at the bottom).
-3. `npx web-push generate-vapid-keys`, put both keys and a long random `CRON_SECRET` in `supabase/.env`, then `supabase secrets set --env-file supabase/.env`.
-4. `supabase functions deploy push-due --no-verify-jwt`
-5. In `app.js` fill `SB_URL` (Project URL), `SB_KEY` (anon key) and `VAPID` (the PUBLIC key only). Upload the files again.
-6. In the app: You > Reminders when the app is closed > Turn on. Do this on each device. iPhone needs iOS 16.4+ and Add to Home Screen first.
-
-## Repeating tasks and calendar
-Type "Every Sunday call Mum" or "Daily drink water 8am". The next one appears when you finish one. Import an .ics file in You > Calendar.
+## Deviations from the blueprint
+`Capture` gained `updatedAt`, `CapacityProfile` gained `id` (storage keys). Event, work block, wellbeing and capacity records are validated but typed loosely until Phases 4 and 5.

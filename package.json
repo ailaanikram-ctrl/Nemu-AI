@@ -1,0 +1,4 @@
+{ "name": "nemu-next", "private": true, "type": "module", "version": "0.1.0",
+  "description": "Nemu blueprint implementation. Phase 1: foundation (domain, storage, repositories, backup, migrations).",
+  "scripts": { "test": "node --test \"tests/unit/*.test.ts\"", "typecheck": "tsc -p tsconfig.json" },
+  "engines": { "node": ">=22.18" } }
