@@ -23,7 +23,7 @@ export class PlanService {
   db: Database; clock: () => string; tz: string;
   constructor(db: Database, clock: () => string = nowIso, tz = 'Asia/Kuching') { this.db = db; this.clock = clock; this.tz = tz; }
 
-  private async emit(tx: ZonedTx, entity: string, store: 'plans' | 'workBlocks', rec: { id: string }, op: 'create' | 'update', base = 0) {
+  private async emit(tx: ZonedTx, entity: string, store: 'plans' | 'workBlocks', rec: { id: string; [k: string]: unknown } | Plan | WorkBlock, op: 'create' | 'update', base = 0) {
     await tx.put(store, rec as unknown as DbRec); await tx.enqueue({ entityType: entity, entityId: rec.id, operation: op, payload: rec, baseVersion: base });
   }
   private async state(tx: ZonedTx) {
@@ -35,7 +35,7 @@ export class PlanService {
       const s = await this.state(tx);
       const r = compilePlan({ now: i.ctx.now, tz: this.tz, rules: i.rules, commitments: s.commitments, steps: s.steps, events: s.events, blocks: s.blocks, ctx: i.ctx, profile: i.profile,
         horizonDays: i.horizonDays, ownerId: i.ownerId, autonomy: i.autonomy ?? 1, clock: this.clock });
-      if (!r.ok) throw new AppFail(r.error.code, r.error.message);
+      if (!r.ok) throw new AppFail(r.error.code, r.error.message, r.error.details);
       await this.emit(tx, 'plan', 'plans', r.value, 'create'); return r.value;
     });
   }

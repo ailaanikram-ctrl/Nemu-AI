@@ -13,7 +13,7 @@ import { splitMinutes } from './task-splitter.ts';
 import type { Proposed } from './constraint-validator.ts';
 
 export interface ScheduleInput { now: Date; tz: string; rules?: PlanningRules; commitments: Commitment[]; steps: Step[]; events: CalEvent[]; blocks: WorkBlock[];
-  ctx: PriorityContext; profile?: Rec | null; horizonDays?: number; replaceTentative?: boolean }
+  ctx: PriorityContext; profile?: Rec | null; horizonDays?: number; replaceTentative?: boolean; leadMinutes?: number }
 export interface ScheduleResult { proposed: Proposed[]; unscheduled: Unscheduled[]; cancelBlockIds: string[]; evidence: string[]; contingencyKeptMinutes: number }
 const LIVE = ['tentative', 'approved', 'active'], FINISHED = ['completed', 'released', 'deleted'], mins = (a: number, b: number) => (b - a) / 6e4;
 
@@ -21,11 +21,11 @@ export function schedule(i: ScheduleInput): ScheduleResult {
   const rules = i.rules ?? DEFAULT_RULES, tz = i.tz, now = i.now.getTime(), limits = limitsFor(i.ctx.capacityLevel, i.profile);
   const cancelIds = (i.replaceTentative ?? true) ? i.blocks.filter((b) => b.status === 'tentative' && Date.parse(b.endsAt) > now).map((b) => b.id) : [];
   const kept = i.blocks.filter((b) => LIVE.includes(b.status) && !cancelIds.includes(b.id));
-  const byId = new Map(i.commitments.map((c) => [c.id, c])), start0 = ceilMinutes(now, 5);
+  const byId = new Map(i.commitments.map((c) => [c.id, c])), horizonEnd = now + (i.horizonDays ?? 7) * 864e5, start0 = ceilMinutes(now + (i.leadMinutes ?? 10) * 60000, 5); // leave a short lead so a plan is not stale the moment it is applied
   const rec = recommend(i.commitments, { ...i.ctx, now: i.now, tz, steps: i.steps, commitmentsById: byId });
   const wanted = (e: Evaluation) => ['act_now', 'plan_today', 'upcoming'].includes(e.snapshot.recommendation ?? '') || e.snapshot.excludedReason === 'blocked';
   const evs = rec.all.filter(wanted).sort(order), cand = new Map(evs.map((e) => [e.commitment.id, e]));
-  let slots = findFreeSlots({ from: start0, to: now + (i.horizonDays ?? 7) * 864e5, tz, rules, events: i.events, blocks: kept })
+  let slots = findFreeSlots({ from: start0, to: horizonEnd, tz, rules, events: i.events, blocks: kept })
     .map((s) => ({ startMs: ceilMinutes(s.startMs, 5), endMs: s.endMs })).filter((s) => mins(s.startMs, s.endMs) >= rules.minBlockMinutes);
   const totalFree = slots.reduce((s, x) => s + mins(x.startMs, x.endMs), 0); let budget = Math.floor(totalFree * (1 - rules.contingencyPercent / 100)), used = 0;
   const dayMin = new Map<string, number>(), dayHigh = new Map<string, number>();
@@ -68,7 +68,7 @@ export function schedule(i: ScheduleInput): ScheduleResult {
     }
     const left = remaining - placedMin;
     if (done === chunks.length) { placed.set(c.id, { endMs: lastEnd, complete: true }); evidence.push(`${c.title}: ${remaining} minutes scheduled in ${done} block${done === 1 ? '' : 's'}.`); }
-    else fail(c, capped ? 'capacity_limited' : dl !== Infinity ? 'no_free_time_before_deadline' : 'no_free_time_in_horizon', left, lastEnd);
+    else fail(c, capped ? 'capacity_limited' : dl <= horizonEnd ? 'no_free_time_before_deadline' : 'no_free_time_in_horizon', left, lastEnd);
   }
   for (const e of evs) place(e, new Set());
   for (const e of rec.all) if (e.snapshot.excludedReason === 'missing_context' && e.commitment.estimatedMinutes !== null) fail(e.commitment, 'missing_context', null);
