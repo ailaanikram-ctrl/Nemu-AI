@@ -1,20 +1,16 @@
-# Nemu v10 Outcome Engine
+# Nemu v11 Task List Fix
 
-This build implements the brainstormed core model:
-
-- One paste becomes one major outcome.
-- One action creates one major task without redundant subtasks.
-- Multiple actions become subtasks.
-- Small execution details become checklist items.
-- Context, rules, and examples stay separate from actions.
-- Mixed unrelated actions are flagged for grouping review.
-- Users review and edit before creation.
-- Creation is idempotent and produces a receipt.
-- Parent progress is calculated from required subtasks.
-- Today recommends the next concrete action.
+## Fixed
+- Created outcomes now automatically open the Outcomes page.
+- Tasks and subtasks are always visible in the Outcomes list.
+- Every task and subtask has a working completion checkbox.
+- Parent progress updates automatically.
+- Single tasks can be marked done directly.
+- Checklist states are saved.
+- Complete All, Reopen All, and Delete are available.
+- Long instruction titles wrap completely instead of being clipped.
+- Time phrases are removed without deleting the remainder of a sentence.
+- Search includes subtask titles.
 
 ## Deploy
-Upload `index.html` and `manifest.webmanifest` to the GitHub Pages root. Remove old files and clear the previous service worker/cache before testing.
-
-## Important
-This is a reliable local prototype. Data is stored in browser localStorage. Production sync, accounts, calendar integration, and push reminders require a backend and authenticated connectors.
+Upload `index.html` and `manifest.webmanifest` to the GitHub Pages root. Delete any previous `sw.js`, clear the site cache once, and reload.
