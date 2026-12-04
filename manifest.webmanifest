@@ -1,9 +1,8 @@
 {
   "name": "Nemu Calm Task Intelligence",
   "short_name": "Nemu",
-  "start_url": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f6fb",
-  "theme_color": "#6567f1",
-  "description": "Turn instructions into clear, reviewable tasks."
+  "background_color": "#f7f8fc",
+  "theme_color": "#4f46e5"
 }

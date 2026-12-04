@@ -1,19 +1,18 @@
-# Nemu Mobile Intelligence v6
+# Nemu v7 Working Build
 
-Mobile-first, installable PWA with an on-device interpreter and an optional secure advanced interpreter endpoint.
+This build removes JavaScript module imports from the main page. The full working app is bundled into `index.html`, so GitHub Pages cannot lose a required `src` file.
 
 ## Deploy
-Upload the entire folder to the GitHub Pages branch/root. Service workers require HTTPS, which GitHub Pages provides.
+Replace the files in the GitHub Pages root with `index.html` and `manifest.webmanifest`. Delete or unregister the old service worker because it may continue serving the broken v6 page.
 
-## Intelligence modes
-- Local mode works offline with no API key.
-- Advanced mode calls an optional server endpoint configured from Settings. Never embed a private model API key in browser code.
-- If the service fails or returns invalid data, Nemu automatically uses the local result.
+## Important cache reset
+In Chrome or Edge DevTools: Application > Service Workers > Unregister, then Application > Storage > Clear site data. On mobile, clear the site data or remove the installed Nemu app before opening the new deployment.
 
-The endpoint receives `{ text, locale, timezone, localDraft }` and must return the same task structure. Validate the output server-side.
-
-## Integration
-Replace the demo localStorage Create action with Nemu's existing save function. Preserve the review screen before committing tasks.
-
-## Test
-`npm test`
+## Features
+- Understand instructions with visible loading and error states
+- Review and edit before creating
+- Saved tasks, search, complete and delete
+- Brainstorm and strategy modes
+- Mobile navigation and touch-friendly controls
+- English and Malay action cues
+- No API key, build step, npm package, or module import required
