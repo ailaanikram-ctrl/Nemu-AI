@@ -1,9 +1,9 @@
 {
-  "name": "Nemu Simplified Tasks",
+  "name": "Nemu Major Tasks",
   "short_name": "Nemu",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f6f7fb",
   "theme_color": "#5b55e7",
-  "description": "Turn long instructions into concise outcomes, tasks, and reminders."
+  "description": "One paste becomes one prioritized major task with subtasks."
 }

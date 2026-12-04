@@ -1,16 +1,19 @@
-# Nemu v12 Simplified Tasks
+# Nemu v13 Major Task and Priority
 
-This release keeps the working v11 task list, completion controls, mobile layout, outcomes, and progress. It improves only instruction simplification.
+Keeps the working v12 simplification, completion controls, progress percentage, Today view, mobile layout, and local creation receipts.
 
-## New simplification rules
-- Task titles begin with an actionable verb where possible.
-- Purpose clauses such as “to ensure…” and “so that…” are kept as context, not copied into titles.
-- Greetings, bullets, role prefixes, modal words, and short parenthetical notes are removed from titles.
-- Multiple action clauses are separated into subtasks.
-- Long titles are shortened at word boundaries.
-- The complete original instruction is preserved under “View original instruction.”
-- Dates and times remain task properties rather than title clutter.
-- Parent task → subtask remains the maximum managed hierarchy; execution details stay as checklist items.
+## Improvements
+- One paste always creates one major task.
+- Multiple detected actions become subtasks inside the major task.
+- The Outcomes list shows compact major-task cards only.
+- Selecting a major task opens a focused detail dialog containing all subtasks, instructions, checklists, and controls.
+- Progress percentage remains visible on every major-task card.
+- Parent and subtasks can be completed from the card or detail dialog.
+- Automatic priority uses urgency keywords, importance signals, overdue state, and deadline proximity.
+- Priorities are Critical, High, Medium, and Low.
+- Outcomes and Today are sorted by computed priority.
+- Today explains why the recommended action comes first.
+- Date recognition includes today, tomorrow, lusa/day after tomorrow, weekday names, ISO dates, and Malaysian day/month dates.
 
 ## Deploy
-Upload `index.html` and `manifest.webmanifest` to the GitHub Pages root. Delete any old service worker, clear site data once, and reload.
+Upload `index.html` and `manifest.webmanifest` to the GitHub Pages root. Delete old `sw.js`, clear site data once, and reload.
