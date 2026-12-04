@@ -1,19 +1,14 @@
-# Nemu v13 Major Task and Priority
+# Nemu v14 Brief Intelligence
 
-Keeps the working v12 simplification, completion controls, progress percentage, Today view, mobile layout, and local creation receipts.
+Keeps the best v13 features: one paste to one major task, hidden subtasks until opened, progress percentage, completion controls, priority ranking, Today recommendation, full source retention, and mobile layout.
 
-## Improvements
-- One paste always creates one major task.
-- Multiple detected actions become subtasks inside the major task.
-- The Outcomes list shows compact major-task cards only.
-- Selecting a major task opens a focused detail dialog containing all subtasks, instructions, checklists, and controls.
-- Progress percentage remains visible on every major-task card.
-- Parent and subtasks can be completed from the card or detail dialog.
-- Automatic priority uses urgency keywords, importance signals, overdue state, and deadline proximity.
-- Priorities are Critical, High, Medium, and Low.
-- Outcomes and Today are sorted by computed priority.
-- Today explains why the recommended action comes first.
-- Date recognition includes today, tomorrow, lusa/day after tomorrow, weekday names, ISO dates, and Malaysian day/month dates.
+## Improved
+- Major-task and subtask titles are limited to concise action phrases.
+- Every task gets one short Brief line.
+- Full instructions remain collapsed under Full instruction.
+- Dates and times stay separate from titles.
+- Purpose clauses, greetings, role prefixes, and modal words are removed from titles.
+- Priority and deadline reasons remain visible without exposing the full source.
 
 ## Deploy
-Upload `index.html` and `manifest.webmanifest` to the GitHub Pages root. Delete old `sw.js`, clear site data once, and reload.
+Upload `index.html` and `manifest.webmanifest`. Remove the old service worker, clear site data once, and reload.

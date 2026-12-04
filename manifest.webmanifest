@@ -1,9 +1,9 @@
 {
-  "name": "Nemu Major Tasks",
+  "name": "Nemu Brief Intelligence",
   "short_name": "Nemu",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f6f7fb",
   "theme_color": "#5b55e7",
-  "description": "One paste becomes one prioritized major task with subtasks."
+  "description": "Turn messy instructions into one prioritized major task with brief subtasks."
 }
