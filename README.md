@@ -1,29 +1,9 @@
-# Heavy Universal Task Interpreter v3
+# Nemu modern frontend v5
 
-A larger offline interpreter for free-form task text. It uses a curated English and Malay knowledge base, domain classification, date/time extraction, recurrence recognition, priorities, labels, multi-time splitting, list splitting, confidence scores, warnings, and safe fallbacks.
+Open `index.html` through a local/static web server or deploy the folder to GitHub Pages. The frontend summarizes instructions instead of copying the whole message.
 
-## Run
+## Integration
+Replace the current interpreter call with `understandInstruction(text)`. Render `result.tasks` and map each accepted task into the existing Nemu save function. The demo Create button stores the accepted task in localStorage; replace that line with the repository save function.
 
-```bash
-npm test
-npm run demo
-```
-
-## Integrate
-
-```js
-import { interpret, interpretAndSave } from "./src/index.js";
-
-const result = interpret(userText);
-await interpretAndSave(userText, task => yourDatabase.tasks.create(task));
-```
-
-## Included data
-
-- `src/knowledge/core.json`: language, calendar, recurrence, priority, domain, title, status, and time-alias knowledge.
-- `src/knowledge/phrase-corpus.json`: a generated bilingual phrase corpus for regression, expansion, or later model training.
-- `src/interpreter.js`: dependency-free deterministic engine.
-
-## Coverage and safety
-
-This version has wider offline knowledge, especially English and Malay task wording, but no finite ruleset can understand literally anything. Uncertain input is preserved with `dueAt: null`, warnings, and the original source text. For truly open-domain interpretation, connect an external language model behind a validated JSON schema and retain this engine as the local fallback.
+## Test
+`npm test`

@@ -1,1 +1,1 @@
-{"name":"nemu-understanding-patch","version":"4.0.0","type":"module","scripts":{"test":"node --test tests/*.test.js"}}
+{"name":"nemu-modern-frontend","version":"5.0.0","type":"module","scripts":{"test":"node --test tests/*.test.js"}}
