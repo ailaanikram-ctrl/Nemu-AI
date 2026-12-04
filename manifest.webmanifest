@@ -1,36 +1,9 @@
 {
- "name": "Nemu",
- "short_name": "Nemu",
- "description": "Tell it once. Start when it matters.",
- "start_url": "./index.html",
- "scope": "./",
- "display": "standalone",
- "background_color": "#2132E1",
- "theme_color": "#2132E1",
- "icons": [
-  {
-   "src": "icons/icon-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icons/icon-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "any"
-  },
-  {
-   "src": "icons/icon-maskable-192.png",
-   "sizes": "192x192",
-   "type": "image/png",
-   "purpose": "maskable"
-  },
-  {
-   "src": "icons/icon-maskable-512.png",
-   "sizes": "512x512",
-   "type": "image/png",
-   "purpose": "maskable"
-  }
- ]
+  "name": "Nemu Calm Task Intelligence",
+  "short_name": "Nemu",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#6567f1",
+  "description": "Turn instructions into clear, reviewable tasks."
 }

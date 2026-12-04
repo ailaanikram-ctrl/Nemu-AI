@@ -1,0 +1,1 @@
+import test from'node:test';import assert from'node:assert/strict';import{understandSmart}from'../src/smart-engine.js';test('local fallback',async()=>{let r=await understandSmart('Submit report tomorrow at 9 AM');assert.equal(r.mode,'local');assert.equal(r.tasks.length,1)});

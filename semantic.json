@@ -1,0 +1,209 @@
+{
+  "intents": {
+    "create": [
+      "remind",
+      "remember",
+      "create",
+      "add",
+      "schedule",
+      "buat",
+      "cipta",
+      "ingatkan",
+      "jadualkan"
+    ],
+    "complete": [
+      "done",
+      "complete",
+      "finish",
+      "selesai",
+      "siap"
+    ],
+    "update": [
+      "change",
+      "move",
+      "reschedule",
+      "rename",
+      "ubah",
+      "pindah",
+      "jadual semula"
+    ],
+    "delete": [
+      "delete",
+      "remove",
+      "cancel",
+      "padam",
+      "buang",
+      "batalkan"
+    ]
+  },
+  "actions": {
+    "communication": [
+      "call",
+      "email",
+      "message",
+      "reply",
+      "follow up",
+      "contact",
+      "telefon",
+      "e-mel",
+      "mesej",
+      "balas",
+      "susulan",
+      "hubungi"
+    ],
+    "work": [
+      "submit",
+      "prepare",
+      "review",
+      "check",
+      "approve",
+      "report",
+      "audit",
+      "update",
+      "serah",
+      "sediakan",
+      "semak",
+      "luluskan",
+      "lapor",
+      "audit",
+      "kemas kini"
+    ],
+    "finance": [
+      "pay",
+      "transfer",
+      "invoice",
+      "budget",
+      "claim",
+      "calculate",
+      "bayar",
+      "pindah",
+      "invois",
+      "bajet",
+      "tuntut",
+      "kira"
+    ],
+    "home": [
+      "buy",
+      "clean",
+      "repair",
+      "replace",
+      "order",
+      "collect",
+      "beli",
+      "bersihkan",
+      "baiki",
+      "ganti",
+      "pesan",
+      "ambil"
+    ],
+    "health": [
+      "appointment",
+      "medicine",
+      "exercise",
+      "doctor",
+      "dentist",
+      "clinic",
+      "temu janji",
+      "ubat",
+      "senaman",
+      "doktor",
+      "doktor gigi",
+      "klinik"
+    ],
+    "study": [
+      "study",
+      "revise",
+      "assignment",
+      "exam",
+      "class",
+      "course",
+      "belajar",
+      "ulang kaji",
+      "tugasan",
+      "peperiksaan",
+      "kelas",
+      "kursus"
+    ],
+    "travel": [
+      "book",
+      "flight",
+      "hotel",
+      "passport",
+      "visa",
+      "check in",
+      "tempah",
+      "penerbangan",
+      "hotel",
+      "pasport",
+      "visa",
+      "daftar masuk"
+    ]
+  },
+  "constraints": [
+    "before",
+    "after",
+    "until",
+    "unless",
+    "only if",
+    "must",
+    "should",
+    "do not",
+    "jangan",
+    "sebelum",
+    "selepas",
+    "sehingga",
+    "kecuali",
+    "hanya jika",
+    "mesti",
+    "perlu"
+  ],
+  "priority": {
+    "high": [
+      "urgent",
+      "asap",
+      "critical",
+      "important",
+      "immediately",
+      "segera",
+      "kritikal",
+      "penting"
+    ],
+    "low": [
+      "no rush",
+      "whenever",
+      "when possible",
+      "tidak tergesa-gesa",
+      "bila sempat"
+    ]
+  },
+  "fields": [
+    "date",
+    "time",
+    "recurrence",
+    "deadline",
+    "duration",
+    "location",
+    "person",
+    "project",
+    "amount",
+    "source",
+    "formula",
+    "status",
+    "priority",
+    "labels"
+  ],
+  "locales": [
+    "en-MY",
+    "ms-MY"
+  ],
+  "domains": [
+    "work",
+    "finance",
+    "health",
+    "home",
+    "study",
+    "travel",
+    "shopping",
+    "personal"
+  ]
+}
