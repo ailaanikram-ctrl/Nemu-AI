@@ -1,9 +1,9 @@
 {
-  "name": "Nemu Outcome Engine",
+  "name": "Nemu Simplified Tasks",
   "short_name": "Nemu",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f6f7fb",
   "theme_color": "#5b55e7",
-  "description": "Create, list, and complete major tasks and subtasks."
+  "description": "Turn long instructions into concise outcomes, tasks, and reminders."
 }
