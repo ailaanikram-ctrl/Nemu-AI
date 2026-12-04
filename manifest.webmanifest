@@ -1,9 +1,9 @@
 {
-  "name": "Nemu Intelligence Studio",
+  "name": "Nemu Outcome Engine",
   "short_name": "Nemu",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f7f8fc",
-  "theme_color": "#4f46e5",
-  "description": "Understand instructions, manage tasks, brainstorm ideas, and build strategies."
+  "background_color": "#f6f7fb",
+  "theme_color": "#5b55e7",
+  "description": "Turn one messy input into one clear outcome with subtasks."
 }

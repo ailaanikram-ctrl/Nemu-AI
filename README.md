@@ -1,19 +1,20 @@
-# Nemu v8 Intelligence Studio
+# Nemu v10 Outcome Engine
 
-A single-file, GitHub Pages-safe productivity workspace. No module imports, npm build, server, or API key required for the working local experience.
+This build implements the brainstormed core model:
 
-## Major additions
-- Multi-action instruction parsing and multiple-time extraction
-- Review-before-create workflow
-- Task inbox with search, filters, completion and deletion
-- Focus recommendation based on urgency, priority and clarity
-- Projects with outcomes and progress
-- Brainstorm and strategy workspaces
-- User preferences and personal instruction
-- Backup export/import
-- Dark theme
-- Desktop sidebar and phone bottom navigation
-- Visible loading and error states
+- One paste becomes one major outcome.
+- One action creates one major task without redundant subtasks.
+- Multiple actions become subtasks.
+- Small execution details become checklist items.
+- Context, rules, and examples stay separate from actions.
+- Mixed unrelated actions are flagged for grouping review.
+- Users review and edit before creation.
+- Creation is idempotent and produces a receipt.
+- Parent progress is calculated from required subtasks.
+- Today recommends the next concrete action.
 
 ## Deploy
-Upload `index.html` and `manifest.webmanifest` to the GitHub Pages root. Remove old `sw.js` and unregister any old service worker before testing.
+Upload `index.html` and `manifest.webmanifest` to the GitHub Pages root. Remove old files and clear the previous service worker/cache before testing.
+
+## Important
+This is a reliable local prototype. Data is stored in browser localStorage. Production sync, accounts, calendar integration, and push reminders require a backend and authenticated connectors.
