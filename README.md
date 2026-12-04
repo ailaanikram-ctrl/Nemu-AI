@@ -3,7 +3,7 @@
 Built from `Nemu Master Functional Blueprint v1.0`. Separate from the live `nemu/` app, which keeps working untouched.
 
 ## How to run
-`npm test` runs 90 tests with Node 22.18+ (TypeScript runs directly, no install needed). `npm run typecheck` needs `tsc`.
+`npm test` runs 128 tests with Node 22.18+ (TypeScript runs directly, no install needed). `npm run typecheck` needs `tsc`.
 This build was made offline, so Vite, React, Dexie, Zod and Vitest are **not installed yet**. The core has no dependencies. `tests/node-shim.d.ts` stands in for `@types/node`; delete it after `npm i -D @types/node`.
 
 ## Implementation plan (blueprint section 23.2)
@@ -14,8 +14,8 @@ This build was made offline, so Vite, React, Dexie, Zod and Vitest are **not ins
 | 2 Commitment Core | offline English/Malay interpreter, capture service, confirmation, duplicate detector, steps, Inbox and Tasks view models | **Logic done and tested (49 tests)**. Screens (Today, Inbox, Tasks, preview card) not built: they need React/browser |
 | 3 Deterministic intelligence | deadline engine, priority stages, DecisionSnapshot, startability, recovery diagnostic, Today model | **Logic done and tested (69 tests)**. Screens not built |
 | 4 Calendar and planning | events, work blocks, free slots, scheduler, Plan compiler, approval policy, execute + verify, full-plan Undo, calendar view models | **Logic done and tested (90 tests)**. Calendar screens not built |
-| 5 Wellbeing | vault UI, check-ins, capacity suggestion, Recovery Mode, safety route | Not started |
-| 6 Qwen | protected server client, constitution, schemas, validation | Not started |
+| 5 Wellbeing | private vault, consents, check-ins, capacity suggestion, Recovery Mode, insights, safety route, mind unload | **Logic done and tested (111 tests)**. Screens not built |
+| 6 Qwen | protected server endpoint, keyless client, constitution, per-operation prompts and schemas, validation, fallback | **Logic done and tested (128 tests)**. Deno entry and real model calls untested here |
 | 7 Sync | outbox sender, cursors, conflict UI, Web Locks | Not started |
 | 8 Teams | workspaces, roles, projection, audit | Not started |
 | 9 External | calendar, availability, approved writes | Not started |
@@ -59,3 +59,27 @@ Deviations: added an `interpretations` store and a `link` field on commitments.
 - **Calendar view models:** Agenda, Day, Week (Monday start), Month with four labelled kinds (Fixed event / Event, Work block, Deadline, Reminder).
 
 Deviations: plans gained `autonomy`, `approvedVersion` and `unscheduled`; a `postponements` store was added. Not built: external calendar writes (Phase 9), autonomy levels 3 and 4 (Autonomy Contract), user-editable planning hours, soft preferences such as batching similar tasks.
+
+## Phase 5 additions
+- **Private by default:** seven separate consents (save on device, private sync, use for planning, insights, wearable import, backup, export), all off until turned on. Wellbeing is only queued for sync if private sync is on. Personal and team code cannot read the vault.
+- **Check-ins:** Mind and Health fields are all optional, validated (for example mood must be one of a fixed list), never scored or streaked. Medication and appointment reminders are text the user writes; Nemu never writes or changes them.
+- **Capacity suggestion:** a plain-language planning suggestion from the user's own recent entries, with its effect shown first. Applied only on acceptance, only with consent, ignored if consent is withdrawn. Language is checked by a guard that blocks diagnosis, medication advice, blame, causation and "you are safe" claims.
+- **Recovery Mode:** gentle day, rest-focused, essential-only, custom. Hard commitments are kept, rest is protected, other work is paused and listed (never silently dropped), notifications go quiet, and a plan never records why.
+- **Insights:** only with consent, with a date range, entry count, neutral wording and a fixed "observation, not a diagnosis, not causation" line. Hide, stop using a field, or delete related data (unsent copies are purged from the outbox too).
+- **Safety route (deterministic, English + Malay):** urgent text shows support first, pauses ordinary coaching, and works even with no consent or storage. **The resource directory ships EMPTY on purpose**: emergency and support numbers must come from official sources, with a source link and a verified date, and are never generated. Fill `ResourceDirectory` before any real use. Stale, unsourced or other-region entries are never shown.
+- **Capture routing:** a confirmed worry goes to the private vault as a note (with consent, once, never a task).
+- **Not built:** wearable import, Mind and Health screens, notification delivery of Recovery Mode quiet settings (needs the reminders layer), team availability sharing UI.
+
+## Logo
+`assets/logo.png` and `assets/icons/` hold the Nemu logo and its icon set (see the live `nemu/` folder README for sizes).
+
+## Phase 6 additions: bounded AI
+- **Qwen proposes, Nemu decides.** Eleven operations, each with its own short prompt, minimum context, tool list and strict output schema. Every request is the permanent Constitution (14 rules) + one operation prompt, assembled on the SERVER only.
+- **Protected endpoint** (`supabase/functions/qwen-interpret/handler.ts`): checks origin, method, sign-in, size and a per-user rate limit, rebuilds the minimum context itself (a client cannot smuggle extra fields), wraps user content as data, calls the model, validates the answer, and returns it only if valid. Logs hold metadata only. The model key exists only in the Deno entry (`index.ts`) and is never returned or logged.
+- **Browser client:** no key and no prompts. Handles offline, sign-in, bounded retries with backoff, and timeouts.
+- **Validation (blueprint 14.4):** JSON, prompt and schema version, unknown fields, enums, lengths, ISO dates, timezones, URLs, referenced ids must come from the request, tool allow-list (read and proposal tools only; `send_message`, `execute_sql`, `change_medication` and the rest never exist for the model), duplicate actions, no claimed execution, "extracted" must quote real words from the input, links must be in the input, AI can never mark a fact `confirmed`, no diagnosis, medication advice, blame or causation, no wellbeing wording in team output, AI cannot write reminders.
+- **Fails safely:** invalid output, provider errors, offline or no client all fall back to the offline reader (capture and mind unload) or simply "unavailable" (other operations). The router never touches storage, so a capture is never lost or changed.
+- **Policy before any call:** urgent-support text is routed by Nemu's deterministic safety route and never sent to the model. Wellbeing operations need their consent. Suggestions pause when the safety pause is on. Sharing availability needs approval.
+- **Adversarial tests:** prompt injection in a capture and in a document, invented tools, forbidden tools, cross-zone data, wellbeing in team output, oversized requests.
+- **Before real use:** deploy with JWT verification ON, set `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`, `ALLOWED_ORIGIN`, then test `index.ts` and prompt quality against the real model. The older `supabase/functions/api` function in this folder is the simple earlier one; `qwen-interpret` replaces it.
+- **Not built:** Qwen function-calling loop (read tools are listed but not executed yet), streaming, a live evaluation harness against the real model (the fixtures in `tests/unit/ai.test.ts` are the starting set).
