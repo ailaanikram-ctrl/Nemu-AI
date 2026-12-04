@@ -1,8 +1,9 @@
 {
-  "name": "Nemu Calm Task Intelligence",
+  "name": "Nemu Intelligence Studio",
   "short_name": "Nemu",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f7f8fc",
-  "theme_color": "#4f46e5"
+  "theme_color": "#4f46e5",
+  "description": "Understand instructions, manage tasks, brainstorm ideas, and build strategies."
 }
