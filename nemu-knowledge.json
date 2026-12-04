@@ -1,0 +1,297 @@
+{
+  "version": "1.0",
+  "language": [
+    "en",
+    "ms"
+  ],
+  "principles": [
+    "one_paste_one_major_task",
+    "active_verb_titles",
+    "one_subtask_layer",
+    "details_in_instruction",
+    "dates_as_properties",
+    "explain_priority"
+  ],
+  "noisePhrases": [
+    "please be informed",
+    "moving forward",
+    "kindly take note",
+    "for your information",
+    "the following actions must be carried out",
+    "to ensure",
+    "so that",
+    "in order to",
+    "sila ambil maklum",
+    "untuk makluman",
+    "mulai sekarang",
+    "untuk memastikan",
+    "supaya"
+  ],
+  "actionVerbs": {
+    "en": [
+      "submit",
+      "send",
+      "prepare",
+      "review",
+      "check",
+      "confirm",
+      "buy",
+      "pay",
+      "book",
+      "call",
+      "email",
+      "update",
+      "complete",
+      "finish",
+      "calculate",
+      "record",
+      "monitor",
+      "open",
+      "collect",
+      "upload",
+      "print",
+      "apply",
+      "register",
+      "attend",
+      "clean",
+      "repair",
+      "replace",
+      "order",
+      "deliver",
+      "explain",
+      "guide",
+      "brief",
+      "conduct",
+      "display",
+      "laminate",
+      "train",
+      "share",
+      "teach",
+      "analyse",
+      "approve",
+      "schedule",
+      "verify",
+      "install",
+      "create",
+      "draft",
+      "publish",
+      "follow up"
+    ],
+    "ms": [
+      "hantar",
+      "serah",
+      "sediakan",
+      "semak",
+      "sahkan",
+      "beli",
+      "bayar",
+      "tempah",
+      "hubungi",
+      "kemas kini",
+      "siapkan",
+      "kira",
+      "rekod",
+      "pantau",
+      "buka",
+      "ambil",
+      "muat naik",
+      "cetak",
+      "mohon",
+      "daftar",
+      "hadir",
+      "bersihkan",
+      "baiki",
+      "ganti",
+      "pesan",
+      "terangkan",
+      "bimbing",
+      "taklimat",
+      "jalankan",
+      "pamer",
+      "lamina",
+      "latih",
+      "kongsi",
+      "ajar",
+      "analisis",
+      "luluskan",
+      "jadualkan",
+      "pastikan",
+      "pasang",
+      "cipta",
+      "draf",
+      "terbitkan",
+      "susulan"
+    ]
+  },
+  "urgency": {
+    "critical": [
+      "overdue",
+      "urgent",
+      "asap",
+      "immediately",
+      "before opening",
+      "before closing",
+      "segera",
+      "kritikal",
+      "lewat",
+      "hari ini"
+    ],
+    "high": [
+      "deadline",
+      "due today",
+      "must complete",
+      "important",
+      "tarikh akhir",
+      "perlu siap",
+      "penting"
+    ],
+    "medium": [
+      "review",
+      "prepare",
+      "report",
+      "check",
+      "semak",
+      "sediakan",
+      "laporan"
+    ],
+    "low": [
+      "someday",
+      "when free",
+      "optional",
+      "bila lapang",
+      "pilihan"
+    ]
+  },
+  "recurrence": {
+    "Daily": [
+      "every day",
+      "daily",
+      "setiap hari",
+      "harian"
+    ],
+    "Weekdays": [
+      "every weekday",
+      "weekdays",
+      "hari bekerja",
+      "setiap hari bekerja"
+    ],
+    "Weekly": [
+      "every week",
+      "weekly",
+      "setiap minggu",
+      "mingguan"
+    ],
+    "Monthly": [
+      "every month",
+      "monthly",
+      "setiap bulan",
+      "bulanan"
+    ],
+    "Yearly": [
+      "every year",
+      "yearly",
+      "annually",
+      "setiap tahun",
+      "tahunan"
+    ]
+  },
+  "patterns": [
+    {
+      "id": "single",
+      "when": "one independent action",
+      "structure": "major task only"
+    },
+    {
+      "id": "multi",
+      "when": "several actions share one outcome",
+      "structure": "major task plus subtasks"
+    },
+    {
+      "id": "checklist",
+      "when": "small steps in one work session",
+      "structure": "checklist"
+    },
+    {
+      "id": "timed-checkpoints",
+      "when": "same action has several times",
+      "structure": "major task plus timed subtasks"
+    },
+    {
+      "id": "mixed",
+      "when": "unrelated outcomes in one paste",
+      "structure": "major capture with separation warning"
+    },
+    {
+      "id": "recurring",
+      "when": "repeat phrase exists",
+      "structure": "recurring major task"
+    }
+  ],
+  "examples": [
+    {
+      "input": "Call the dentist tomorrow at 9 AM.",
+      "major": "Call the dentist",
+      "subtasks": [],
+      "repeat": "Does not repeat"
+    },
+    {
+      "input": "Prepare the sales update, verify the figures, and submit it by 6 PM.",
+      "major": "Complete the sales update",
+      "subtasks": [
+        "Prepare the sales update",
+        "Verify the figures",
+        "Submit the sales update"
+      ],
+      "repeat": "Does not repeat"
+    },
+    {
+      "input": "Submit the sales update every day at 2 PM, 6 PM and 10 PM.",
+      "major": "Complete daily sales reporting",
+      "subtasks": [
+        "Submit the 2 PM update",
+        "Submit the 6 PM update",
+        "Submit the 10 PM update"
+      ],
+      "repeat": "Daily"
+    },
+    {
+      "input": "DM must brief BM and ABM. During store visits, ABM must brief MP. Print, laminate and display both posters.",
+      "major": "Implement store sales briefing",
+      "subtasks": [
+        "Brief BM and ABM",
+        "Brief MP during store visits",
+        "Prepare both posters",
+        "Display both posters"
+      ],
+      "repeat": "Does not repeat"
+    },
+    {
+      "input": "Esok jam 9 pagi semak stok, kira baki dan hantar laporan.",
+      "major": "Siapkan laporan stok",
+      "subtasks": [
+        "Semak stok",
+        "Kira baki",
+        "Hantar laporan"
+      ],
+      "repeat": "Does not repeat"
+    },
+    {
+      "input": "Bayar bil setiap bulan pada 25 haribulan.",
+      "major": "Bayar bil bulanan",
+      "subtasks": [],
+      "repeat": "Monthly"
+    },
+    {
+      "input": "Review the safety checklist urgently before opening.",
+      "major": "Review the safety checklist",
+      "subtasks": [],
+      "priority": "Critical"
+    },
+    {
+      "input": "When free, organize old reference files.",
+      "major": "Organize reference files",
+      "subtasks": [],
+      "priority": "Low"
+    }
+  ]
+}

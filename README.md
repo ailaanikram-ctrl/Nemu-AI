@@ -1,17 +1,14 @@
-# Nemu v15 Recurring Tasks and Alarms
+# Nemu v16 Knowledge Mining
 
-## Added
-- Due date and time editor during review
-- Daily, weekdays, weekly, monthly, and yearly recurrence
-- Alarm offset selection
-- Recurring completion advances the task to its next occurrence and resets subtasks/checklists
-- Calendar `.ics` alarms with `RRULE` and `VALARM`
-- Manual alarm download from the task detail dialog
-- Notification permission request
-- Service worker support for persistent notifications and future server push
+Keeps all v15 features and adds a local knowledge layer.
 
-## Alarm behavior
-The downloaded calendar file is the durable local alarm path. Open it and add it to the device calendar. Browser notifications require HTTPS and permission. Exact alarms while the app is closed require either the calendar import or a backend Push API scheduler.
+- Built-in English and Malay action verbs, urgency words, noise phrases, recurrence phrases, task patterns, and original synthetic examples.
+- Learns from approved structures and title corrections.
+- Applies exact learned title corrections to future matching titles.
+- Exports and imports knowledge/learning JSON.
+- Keeps learning local in the browser.
+- Includes `nemu-knowledge.json` for inspection or future backend/model use.
 
-## Deploy
-Upload `index.html`, `manifest.webmanifest`, and `sw.js`. Clear the previous service worker/site cache once.
+The built-in examples are original synthetic examples, not copied dataset records.
+
+Deploy `index.html`, `manifest.webmanifest`, `sw.js`, and optionally `nemu-knowledge.json`.
