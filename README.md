@@ -1,14 +1,17 @@
-# Nemu v14 Brief Intelligence
+# Nemu v15 Recurring Tasks and Alarms
 
-Keeps the best v13 features: one paste to one major task, hidden subtasks until opened, progress percentage, completion controls, priority ranking, Today recommendation, full source retention, and mobile layout.
+## Added
+- Due date and time editor during review
+- Daily, weekdays, weekly, monthly, and yearly recurrence
+- Alarm offset selection
+- Recurring completion advances the task to its next occurrence and resets subtasks/checklists
+- Calendar `.ics` alarms with `RRULE` and `VALARM`
+- Manual alarm download from the task detail dialog
+- Notification permission request
+- Service worker support for persistent notifications and future server push
 
-## Improved
-- Major-task and subtask titles are limited to concise action phrases.
-- Every task gets one short Brief line.
-- Full instructions remain collapsed under Full instruction.
-- Dates and times stay separate from titles.
-- Purpose clauses, greetings, role prefixes, and modal words are removed from titles.
-- Priority and deadline reasons remain visible without exposing the full source.
+## Alarm behavior
+The downloaded calendar file is the durable local alarm path. Open it and add it to the device calendar. Browser notifications require HTTPS and permission. Exact alarms while the app is closed require either the calendar import or a backend Push API scheduler.
 
 ## Deploy
-Upload `index.html` and `manifest.webmanifest`. Remove the old service worker, clear site data once, and reload.
+Upload `index.html`, `manifest.webmanifest`, and `sw.js`. Clear the previous service worker/site cache once.

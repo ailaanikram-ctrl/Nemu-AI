@@ -1,9 +1,9 @@
 {
-  "name": "Nemu Brief Intelligence",
+  "name": "Nemu Recurring Tasks",
   "short_name": "Nemu",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f6f7fb",
   "theme_color": "#5b55e7",
-  "description": "Turn messy instructions into one prioritized major task with brief subtasks."
+  "description": "Prioritized recurring tasks with calendar alarms."
 }
