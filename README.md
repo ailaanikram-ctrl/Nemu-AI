@@ -3,7 +3,7 @@
 Built from `Nemu Master Functional Blueprint v1.0`. Separate from the live `nemu/` app, which keeps working untouched.
 
 ## How to run
-`npm test` runs 128 tests with Node 22.18+ (TypeScript runs directly, no install needed). `npm run typecheck` needs `tsc`.
+`npm test` runs 146 tests with Node 22.18+ (TypeScript runs directly, no install needed). `npm run typecheck` needs `tsc`.
 This build was made offline, so Vite, React, Dexie, Zod and Vitest are **not installed yet**. The core has no dependencies. `tests/node-shim.d.ts` stands in for `@types/node`; delete it after `npm i -D @types/node`.
 
 ## Implementation plan (blueprint section 23.2)
@@ -16,7 +16,7 @@ This build was made offline, so Vite, React, Dexie, Zod and Vitest are **not ins
 | 4 Calendar and planning | events, work blocks, free slots, scheduler, Plan compiler, approval policy, execute + verify, full-plan Undo, calendar view models | **Logic done and tested (90 tests)**. Calendar screens not built |
 | 5 Wellbeing | private vault, consents, check-ins, capacity suggestion, Recovery Mode, insights, safety route, mind unload | **Logic done and tested (111 tests)**. Screens not built |
 | 6 Qwen | protected server endpoint, keyless client, constitution, per-operation prompts and schemas, validation, fallback | **Logic done and tested (128 tests)**. Deno entry and real model calls untested here |
-| 7 Sync | outbox sender, cursors, conflict UI, Web Locks | Not started |
+| 7 Sync | outbox sender, cursors, conflict handling, Web Locks, server handler, schema | **Logic done and tested (146 tests)**. Postgres store and Deno entry are a first draft, untested here; conflict screen not built |
 | 8 Teams | workspaces, roles, projection, audit | Not started |
 | 9 External | calendar, availability, approved writes | Not started |
 
@@ -83,3 +83,14 @@ Deviations: plans gained `autonomy`, `approvedVersion` and `unscheduled`; a `pos
 - **Adversarial tests:** prompt injection in a capture and in a document, invented tools, forbidden tools, cross-zone data, wellbeing in team output, oversized requests.
 - **Before real use:** deploy with JWT verification ON, set `AI_API_KEY`, `AI_BASE_URL`, `AI_MODEL`, `ALLOWED_ORIGIN`, then test `index.ts` and prompt quality against the real model. The older `supabase/functions/api` function in this folder is the simple earlier one; `qwen-interpret` replaces it.
 - **Not built:** Qwen function-calling loop (read tools are listed but not executed yet), streaming, a live evaluation harness against the real model (the fixtures in `tests/unit/ai.test.ts` are the starting set).
+
+## Phase 7 additions: local-first sync
+- **Local writes never wait.** Every change is saved on the device and queued in the same step. Sync runs later: shortly after a write (debounced), on start, on returning to the app, as a hint when the browser says it is online, on manual Retry. "Online" is only a hint: the engine always tries and handles failure.
+- **Safe by construction.** Server writes are idempotent by `operationId` (a lost reply never creates a duplicate). One change per item per batch, in order. Stale writes become conflicts, never overwrites. Deletions are tombstones. Pull uses a monotonic per-user cursor. Pulled data is applied without queuing anything back, so there is no echo loop.
+- **Conflicts are questions.** Identical edits resolve themselves. A real difference becomes a calm card ("This changed on two devices.") with Keep this device's version / Keep the other version. Kinds: deadline, completion versus deletion, work block, plan approval, other. A pulled change that collides with a pending local edit also asks, and never overwrites the local text. Private wellbeing items show no content on the card.
+- **Wellbeing privacy at send time.** Private items are only sent while "sync privately" is on (checked again right before sending). A device without "save on this device" never stores pulled wellbeing rows.
+- **Retry:** backoff 1s, 2s, 4s ... up to 15 minutes, 8 attempts, then it is shown as needing attention. Sign-in problems keep the change and ask the user to sign in. Rejected changes are shown, never retried forever.
+- **Tabs:** one sync loop per origin (Web Locks with `ifAvailable`; other tabs skip), and BroadcastChannel tells other tabs to re-read when something changed.
+- **Calm states:** saved_on_device ("Saved on this device. Cloud sync is waiting."), syncing, synced, needs_attention.
+- **Server** (`supabase/functions/sync/handler.ts`): every row is keyed by the signed-in user (no cross-user reads or writes), payloads are validated with the same schemas, owner fields cannot be forged. `supabase/migrations/0001_sync.sql` adds the tables with Row Level Security.
+- **Not done / honest gaps:** the Deno entry and Postgres store are a first draft. Before using several devices for real, move the apply step into ONE SQL function so check, write and operation log are a single transaction. No conflict screen yet (only the card model). No Background Sync registration or service worker changes yet. No "keep both" option. Settings-style last-write-wins fields are not synced (settings stay on each device).
