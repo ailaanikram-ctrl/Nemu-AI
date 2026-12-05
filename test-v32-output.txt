@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "multiTaskCount": 2,
+  "learnedAction": "display",
+  "retrieval": [
+    {
+      "id": "b10-p-011",
+      "type": "plan",
+      "score": 0.0203,
+      "semantic": 0.5167,
+      "payload": {
+        "id": "b10-p-011",
+        "title": "Sales Report plan",
+        "actor": "DM",
+        "steps": [
+          "Prepare the sales report",
+          "Verify the sales report",
+          "Record completion of the sales report"
+        ],
+        "outcome": "Sales Report completed",
+        "source": "preloaded_knowledge_input"
+      }
+    },
+    {
+      "id": "b10-p-031",
+      "type": "plan",
+      "score": 0.0199,
+      "semantic": 0.5167,
+      "payload": {
+        "id": "b10-p-031",
+        "title": "Sales Report plan",
+        "actor": "DM",
+        "steps": [
+          "Prepare the sales report",
+          "Verify the sales report",
+          "Record completion of the sales report"
+        ],
+        "outcome": "Sales Report completed",
+        "source": "preloaded_knowledge_input"
+      }
+    },
+    {
+      "id": "b10-p-051",
+      "type": "plan",
+      "score": 0.0195,
+      "semantic": 0.5167,
+      "payload": {
+        "id": "b10-p-051",
+        "title": "Sales Report plan",
+        "actor": "DM",
+        "steps": [
+          "Prepare the sales report",
+          "Verify the sales report",
+          "Record completion of the sales report"
+        ],
+        "outcome": "Sales Report completed",
+        "source": "preloaded_knowledge_input"
+      }
+    }
+  ],
+  "evaluation": {
+    "cases": 1,
+    "fieldAccuracy": {
+      "actor": 1,
+      "action": 1,
+      "object": 0,
+      "deadline": 1,
+      "priority": 1,
+      "dependency": 1
+    },
+    "retrieval": {
+      "mrrAt5": 0,
+      "recallAt5": 0
+    }
+  }
+}
