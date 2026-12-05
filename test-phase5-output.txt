@@ -1,0 +1,8 @@
+{
+  "success": "Sediakan KPI report",
+  "fallback": {
+    "provider": "local-fallback",
+    "fallback": true,
+    "error": "offline"
+  }
+}

@@ -1,0 +1,3 @@
+{"text":"ABM must print both posters. Then display them in the RA area.","resolved":"ABM must print both posters. ABM RA area.","links":[{"mentionId":"m2_0","mention":"Then display them in the","antecedentId":"m1_0","antecedent":"ABM","confidence":0.61,"reasons":["distance 1","number match","role mention"]}],"unresolved":[]}
+{"text":"Prepare the report. Review it before submission.","resolved":"Prepare the report. Review it before submission.","links":[],"unresolved":[]}
+{"text":"Sediakan laporan stok. Semak laporan tersebut sebelum hantar.","resolved":"Sediakan laporan stok. Semak laporan tersebut sebelum hantar.","links":[],"unresolved":[]}
