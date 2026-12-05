@@ -1,0 +1,26 @@
+{
+  "batches": 20,
+  "newBatches": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "perBatch": {
+    "actionVerbs": 100,
+    "builtInExamples": 100,
+    "learnedPlans": 100
+  },
+  "totals": {
+    "actionVerbs": 2000,
+    "builtInExamples": 2000,
+    "learnedPlans": 2000
+  },
+  "uniqueIds": 6000
+}
