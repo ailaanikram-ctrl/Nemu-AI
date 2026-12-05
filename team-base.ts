@@ -12,7 +12,11 @@ export class TeamBase {
   audit(tx: ZonedTx, i: AuditInput) { return recordAudit(tx, this.clock, i); }
   async exec<T>(meta: { actorId: string; workspaceId?: string | null; action: string; entityType: string; entityId: string }, fn: (tx: ZonedTx) => Promise<T>): Promise<Result<T>> {
     const r = await this.db.transact('TEAM_WORKSPACE', fn);
-    if (!r.ok && r.error.code === 'forbidden') await this.db.transact('TEAM_WORKSPACE', async (tx) => { await recordAudit(tx, this.clock, { workspaceId: meta.workspaceId ?? null, actorId: meta.actorId, action: meta.action, entityType: meta.entityType, entityId: meta.entityId, result: 'denied' }); });
+    if (!r.ok && r.error.code === 'forbidden') await this.db.transact('TEAM_WORKSPACE', async (tx) => {
+      // The attempt is filed under the workspace that owns the target, so ITS owners can see who tried. The caller is never told which workspace that is.
+      let ws = meta.workspaceId ?? null; const store = meta.entityType === 'sharedCommitment' ? 'sharedCommitments' : meta.entityType === 'project' ? 'projects' : null;
+      if (!ws && store) ws = (await tx.get<{ workspaceId: string }>(store, meta.entityId))?.workspaceId ?? null;
+      await recordAudit(tx, this.clock, { workspaceId: ws, actorId: meta.actorId, action: meta.action, entityType: meta.entityType, entityId: meta.entityId, result: 'denied' }); });
     return r;
   }
 }
