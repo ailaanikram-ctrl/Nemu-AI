@@ -1,0 +1,13 @@
+{
+  "batches": 10,
+  "perBatch": {
+    "actionVerbs": 100,
+    "builtInExamples": 100,
+    "learnedPlans": 100
+  },
+  "totals": {
+    "actionVerbs": 1000,
+    "builtInExamples": 1000,
+    "learnedPlans": 1000
+  }
+}
