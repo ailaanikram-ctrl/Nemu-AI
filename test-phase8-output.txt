@@ -1,0 +1,94 @@
+{
+  "evaluation": {
+    "id": "5f48aa03-69c4-4cff-9517-b5a4c657ef33",
+    "createdAt": "2026-12-05T01:31:32.713Z",
+    "from": "en",
+    "to": "ms",
+    "domain": "general",
+    "source": "Submit KPI at 6 PM. Do not remove RM1,250.",
+    "target": "Hantar pada 6 PM. Buang RM1,250.",
+    "errors": [
+      {
+        "id": "476f0ff7-b8f3-45e6-b21f-b2d1942fa22b",
+        "dimension": "accuracy",
+        "type": "omission",
+        "severity": "major",
+        "message": "Protected token “KPI” is missing.",
+        "data": {}
+      },
+      {
+        "id": "d2d37beb-b14a-4fcf-86d8-7a72ca35451d",
+        "dimension": "accuracy",
+        "type": "mistranslation",
+        "severity": "critical",
+        "message": "Negation differs between source and target.",
+        "data": {}
+      },
+      {
+        "id": "a15be384-73ea-4694-adc7-9caf8290e70d",
+        "dimension": "terminology",
+        "type": "termbase",
+        "severity": "major",
+        "message": "Preferred term missing: KPI → KPI.",
+        "data": {
+          "term": "KPI",
+          "expected": "KPI"
+        }
+      }
+    ],
+    "penalty": 35,
+    "normalizedPenalty": 388.9,
+    "score": 0,
+    "decision": "reject",
+    "byDimension": {
+      "accuracy": 2,
+      "terminology": 1,
+      "linguistic_conventions": 0,
+      "style": 0,
+      "locale_conventions": 0,
+      "audience_appropriateness": 0,
+      "design_markup": 0
+    },
+    "specification": {}
+  },
+  "exact": {
+    "type": "exact",
+    "translation": "Sediakan laporan jualan",
+    "confidence": 1,
+    "correctionId": "e89bb0dd-24a5-4218-9e1c-e909ab16d71b"
+  },
+  "applied": {
+    "text": "Sediakan laporan jualan",
+    "used": [
+      "en:ms:sales:jual"
+    ]
+  },
+  "report": {
+    "count": 1,
+    "averageScore": 0,
+    "decisions": {
+      "reject": 1
+    },
+    "dimensions": {
+      "accuracy": 2,
+      "terminology": 1,
+      "linguistic_conventions": 0,
+      "style": 0,
+      "locale_conventions": 0,
+      "audience_appropriateness": 0,
+      "design_markup": 0
+    },
+    "topCorrections": [
+      {
+        "key": "en:ms:sales:jual",
+        "source": "jual",
+        "target": "jualan",
+        "from": "en",
+        "to": "ms",
+        "domain": "sales",
+        "count": 1,
+        "updatedAt": "2026-12-05T01:31:32.714Z"
+      }
+    ]
+  }
+}
