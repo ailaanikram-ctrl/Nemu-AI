@@ -1,11 +1,17 @@
-# Nemu V36: Tasks That Matter
+# Nemu Hybrid Engine Pack
 
-V36 adds `TaskWorthinessEngine` between outcome grouping and task construction.
+This pack contains **10 Python engine modules** plus package initialization, and **16 JavaScript source files**. Python focuses on reasoning and ranking. JavaScript owns the runtime pipeline and final task model.
 
-Pipeline:
+## Run Python test
 
-input -> normalize -> discourse -> extract -> retrieve -> outcomes -> **worthiness** -> construct -> confidence -> validate
+```bash
+cd python
+PYTHONPATH=. python tests/test_pipeline.py
+```
 
-The worthiness layer returns CREATE, CLARIFY, or IGNORE and records the reasons and score. Context-only statements are kept out of the task list. Deadlines, commitments, consequences, controls, and fallback dependencies increase task worthiness.
+## Run JavaScript test
 
-Run: `npm test`
+```bash
+cd javascript
+npm test
+```

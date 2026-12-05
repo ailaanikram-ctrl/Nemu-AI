@@ -1,0 +1,1 @@
+import{addStage}from'../models.js';export class ClauseEngine{run(ctx){ctx.clauses=ctx.normalized.split(/(?<=[.!?])\s+|\n+/).filter(Boolean).map((text,i)=>({id:`c${i+1}`,text}));return addStage(ctx,'segmented')}}

@@ -1,0 +1,1 @@
+import{addStage}from'../models.js';const C=/\b(remember that|note that|fyi|closes at|opens at|ingat bahawa|untuk makluman|tutup pukul|buka pukul)\b/i;export class ContextEngine{run(ctx){for(const c of ctx.clauses)c.type=C.test(c.text)&&!c.hasAction?'context':c.hasAction?'action':'information';return addStage(ctx,'context_classified')}}

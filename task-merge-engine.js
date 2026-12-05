@@ -1,0 +1,1 @@
+import{addStage}from'../models.js';export class TaskMergeEngine{run(ctx){const s=ctx.majorSubject.subject;ctx.taskGroups=[{subject:s,actions:ctx.clauses.filter(c=>c.worthiness.decision==='CREATE'),context:ctx.clauses.filter(c=>c.type!=='action')}];return addStage(ctx,'tasks_merged')}}

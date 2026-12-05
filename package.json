@@ -1,1 +1,1 @@
-{"name":"nemu-engine-suite","version":"36.0.0","type":"module","main":"src/index.js","exports":"./src/index.js","scripts":{"test":"node tests/integration.test.mjs && node tests/worthiness.test.mjs"},"engines":{"node":">=18"}}
+{"name":"nemu-js-engines","version":"1.0.0","type":"module","scripts":{"test":"node tests/integration.test.mjs"}}

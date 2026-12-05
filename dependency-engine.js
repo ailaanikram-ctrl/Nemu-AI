@@ -1,0 +1,1 @@
+import{addStage}from'../models.js';export class DependencyEngine{run(ctx){for(const g of ctx.taskGroups){g.dependencies=[];g.actions.forEach((a,i)=>{if(/\b(after|then|selepas|kemudian)\b/i.test(a.text)&&i)g.dependencies.push({prerequisite:g.actions[i-1].text,blocks:a.text})})}return addStage(ctx,'dependencies_resolved')}}

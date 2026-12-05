@@ -1,0 +1,1 @@
+import{addStage}from'../models.js';const A=/\b(submit|send|prepare|print|check|review|pay|book|call|email|update|complete|finish|renew|upload|hantar|sediakan|cetak|semak|bayar|tempah|hubungi|siapkan|perbaharui)\b/i;export class ActionEngine{run(ctx){for(const c of ctx.clauses)c.hasAction=A.test(c.text);return addStage(ctx,'actions_detected')}}
