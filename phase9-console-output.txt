@@ -1,0 +1,32 @@
+{
+  "caseCount": 18,
+  "languageAccuracy": 1,
+  "tokenPreservation": 1,
+  "termAccuracy": 1,
+  "referenceSimilarity": 0.8403,
+  "averageQualityScore": 100,
+  "averageMs": 0.0204,
+  "p95Ms": 0.1062,
+  "categoryBreakdown": {
+    "terminology": {
+      "count": 6,
+      "passRate": 1,
+      "averageMs": 0.0186
+    },
+    "token-preservation": {
+      "count": 3,
+      "passRate": 1,
+      "averageMs": 0.0417
+    },
+    "instruction": {
+      "count": 6,
+      "passRate": 1,
+      "averageMs": 0.0154
+    },
+    "context": {
+      "count": 3,
+      "passRate": 1,
+      "averageMs": 0.0128
+    }
+  }
+}

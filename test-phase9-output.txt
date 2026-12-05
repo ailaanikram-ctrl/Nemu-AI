@@ -1,0 +1,48 @@
+{
+  "metrics": {
+    "caseCount": 6,
+    "languageAccuracy": 1,
+    "tokenPreservation": 1,
+    "termAccuracy": 1,
+    "referenceSimilarity": 0.8403,
+    "averageQualityScore": 100,
+    "averageMs": 0.2429,
+    "p95Ms": 0.8286,
+    "categoryBreakdown": {
+      "terminology": {
+        "count": 2,
+        "passRate": 1,
+        "averageMs": 0.6251
+      },
+      "token-preservation": {
+        "count": 1,
+        "passRate": 1,
+        "averageMs": 0.0518
+      },
+      "instruction": {
+        "count": 2,
+        "passRate": 1,
+        "averageMs": 0.0581
+      },
+      "context": {
+        "count": 1,
+        "passRate": 1,
+        "averageMs": 0.0392
+      }
+    }
+  },
+  "comparison": {
+    "baseline": "baseline",
+    "current": "2026-12-05T01:34:07.166Z",
+    "changes": {
+      "languageAccuracy": 0,
+      "tokenPreservation": 0,
+      "termAccuracy": 0.01,
+      "referenceSimilarity": 0,
+      "averageQualityScore": 0,
+      "p95MsGrowth": 0
+    },
+    "regressions": [],
+    "passed": true
+  }
+}

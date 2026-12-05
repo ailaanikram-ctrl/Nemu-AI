@@ -1,0 +1,607 @@
+{
+  "version": 9,
+  "createdAt": "2026-12-05T01:34:06.248Z",
+  "dataset": {
+    "name": "unnamed",
+    "version": "1",
+    "caseCount": 6,
+    "iterations": 3
+  },
+  "metrics": {
+    "caseCount": 18,
+    "languageAccuracy": 1,
+    "tokenPreservation": 1,
+    "termAccuracy": 1,
+    "referenceSimilarity": 0.8403,
+    "averageQualityScore": 100,
+    "averageMs": 0.0204,
+    "p95Ms": 0.1062,
+    "categoryBreakdown": {
+      "terminology": {
+        "count": 6,
+        "passRate": 1,
+        "averageMs": 0.0186
+      },
+      "token-preservation": {
+        "count": 3,
+        "passRate": 1,
+        "averageMs": 0.0417
+      },
+      "instruction": {
+        "count": 6,
+        "passRate": 1,
+        "averageMs": 0.0154
+      },
+      "context": {
+        "count": 3,
+        "passRate": 1,
+        "averageMs": 0.0128
+      }
+    }
+  },
+  "regressions": [],
+  "passed": true,
+  "cases": [
+    {
+      "id": "en-ms-sales-01",
+      "category": "terminology",
+      "from": "en",
+      "to": "ms",
+      "source": "Prepare the KPI sales report at 6 PM.",
+      "output": "Sediakan laporan jualan KPI pada 6 PM.",
+      "reference": "Sediakan laporan jualan KPI pada 6 PM.",
+      "expectedLanguage": "en",
+      "detectedLanguage": "en",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "KPI",
+          "preserved": true
+        },
+        {
+          "token": "6 PM",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "sales report",
+          "target": "laporan jualan",
+          "passed": true
+        },
+        {
+          "source": "KPI",
+          "target": "KPI",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 1,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0196
+    },
+    {
+      "id": "ms-en-stock-01",
+      "category": "terminology",
+      "from": "ms",
+      "to": "en",
+      "source": "Semak stok dan hantar laporan pada 9 AM.",
+      "output": "Review the stock and submit the report at 9 AM.",
+      "reference": "Check the stock and send the report at 9 AM.",
+      "expectedLanguage": "ms",
+      "detectedLanguage": "ms",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "9 AM",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "stok",
+          "target": "stock",
+          "passed": true
+        },
+        {
+          "source": "laporan",
+          "target": "report",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.7356,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0477
+    },
+    {
+      "id": "en-ms-token-01",
+      "category": "token-preservation",
+      "from": "en",
+      "to": "ms",
+      "source": "Do not remove RM1,250 from the KPI total.",
+      "output": "Jangan buang RM1,250 daripada jumlah KPI.",
+      "reference": "Jangan keluarkan RM1,250 daripada jumlah KPI.",
+      "expectedLanguage": "en",
+      "detectedLanguage": "en",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "RM1,250",
+          "preserved": true
+        },
+        {
+          "token": "KPI",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "KPI",
+          "target": "KPI",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.7805,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.1062
+    },
+    {
+      "id": "ms-en-safety-01",
+      "category": "instruction",
+      "from": "ms",
+      "to": "en",
+      "source": "Sahkan senarai semak keselamatan sebelum buka.",
+      "output": "Confirm the safety checklist before opening.",
+      "reference": "Verify the safety checklist before opening.",
+      "expectedLanguage": "ms",
+      "detectedLanguage": "ms",
+      "languageCorrect": true,
+      "tokenResults": [],
+      "termChecks": [
+        {
+          "source": "keselamatan",
+          "target": "safety",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.8434,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.04
+    },
+    {
+      "id": "en-ms-context-01",
+      "category": "context",
+      "from": "en",
+      "to": "ms",
+      "source": "Print both posters. Then display them in the RA area.",
+      "output": "Cetak kedua-dua poster. Kemudian pamerkan poster tersebut di kawasan RA.",
+      "reference": "Cetak kedua-dua poster. Kemudian pamerkannya di kawasan RA.",
+      "expectedLanguage": "en",
+      "detectedLanguage": "en",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "RA",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "RA",
+          "target": "RA",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.8189,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0202
+    },
+    {
+      "id": "ms-en-admin-01",
+      "category": "instruction",
+      "from": "ms",
+      "to": "en",
+      "source": "Sediakan draf dan hantar kepada BM esok.",
+      "output": "Prepare the draft and send it to BM tomorrow.",
+      "reference": "Prepare the draft and submit it to BM tomorrow.",
+      "expectedLanguage": "ms",
+      "detectedLanguage": "ms",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "BM",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "BM",
+          "target": "BM",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.8636,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0134
+    },
+    {
+      "id": "en-ms-sales-01",
+      "category": "terminology",
+      "from": "en",
+      "to": "ms",
+      "source": "Prepare the KPI sales report at 6 PM.",
+      "output": "Sediakan laporan jualan KPI pada 6 PM.",
+      "reference": "Sediakan laporan jualan KPI pada 6 PM.",
+      "expectedLanguage": "en",
+      "detectedLanguage": "en",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "KPI",
+          "preserved": true
+        },
+        {
+          "token": "6 PM",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "sales report",
+          "target": "laporan jualan",
+          "passed": true
+        },
+        {
+          "source": "KPI",
+          "target": "KPI",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 1,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0104
+    },
+    {
+      "id": "ms-en-stock-01",
+      "category": "terminology",
+      "from": "ms",
+      "to": "en",
+      "source": "Semak stok dan hantar laporan pada 9 AM.",
+      "output": "Review the stock and submit the report at 9 AM.",
+      "reference": "Check the stock and send the report at 9 AM.",
+      "expectedLanguage": "ms",
+      "detectedLanguage": "ms",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "9 AM",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "stok",
+          "target": "stock",
+          "passed": true
+        },
+        {
+          "source": "laporan",
+          "target": "report",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.7356,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0068
+    },
+    {
+      "id": "en-ms-token-01",
+      "category": "token-preservation",
+      "from": "en",
+      "to": "ms",
+      "source": "Do not remove RM1,250 from the KPI total.",
+      "output": "Jangan buang RM1,250 daripada jumlah KPI.",
+      "reference": "Jangan keluarkan RM1,250 daripada jumlah KPI.",
+      "expectedLanguage": "en",
+      "detectedLanguage": "en",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "RM1,250",
+          "preserved": true
+        },
+        {
+          "token": "KPI",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "KPI",
+          "target": "KPI",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.7805,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0089
+    },
+    {
+      "id": "ms-en-safety-01",
+      "category": "instruction",
+      "from": "ms",
+      "to": "en",
+      "source": "Sahkan senarai semak keselamatan sebelum buka.",
+      "output": "Confirm the safety checklist before opening.",
+      "reference": "Verify the safety checklist before opening.",
+      "expectedLanguage": "ms",
+      "detectedLanguage": "ms",
+      "languageCorrect": true,
+      "tokenResults": [],
+      "termChecks": [
+        {
+          "source": "keselamatan",
+          "target": "safety",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.8434,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0169
+    },
+    {
+      "id": "en-ms-context-01",
+      "category": "context",
+      "from": "en",
+      "to": "ms",
+      "source": "Print both posters. Then display them in the RA area.",
+      "output": "Cetak kedua-dua poster. Kemudian pamerkan poster tersebut di kawasan RA.",
+      "reference": "Cetak kedua-dua poster. Kemudian pamerkannya di kawasan RA.",
+      "expectedLanguage": "en",
+      "detectedLanguage": "en",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "RA",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "RA",
+          "target": "RA",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.8189,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0109
+    },
+    {
+      "id": "ms-en-admin-01",
+      "category": "instruction",
+      "from": "ms",
+      "to": "en",
+      "source": "Sediakan draf dan hantar kepada BM esok.",
+      "output": "Prepare the draft and send it to BM tomorrow.",
+      "reference": "Prepare the draft and submit it to BM tomorrow.",
+      "expectedLanguage": "ms",
+      "detectedLanguage": "ms",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "BM",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "BM",
+          "target": "BM",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.8636,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0087
+    },
+    {
+      "id": "en-ms-sales-01",
+      "category": "terminology",
+      "from": "en",
+      "to": "ms",
+      "source": "Prepare the KPI sales report at 6 PM.",
+      "output": "Sediakan laporan jualan KPI pada 6 PM.",
+      "reference": "Sediakan laporan jualan KPI pada 6 PM.",
+      "expectedLanguage": "en",
+      "detectedLanguage": "en",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "KPI",
+          "preserved": true
+        },
+        {
+          "token": "6 PM",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "sales report",
+          "target": "laporan jualan",
+          "passed": true
+        },
+        {
+          "source": "KPI",
+          "target": "KPI",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 1,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0185
+    },
+    {
+      "id": "ms-en-stock-01",
+      "category": "terminology",
+      "from": "ms",
+      "to": "en",
+      "source": "Semak stok dan hantar laporan pada 9 AM.",
+      "output": "Review the stock and submit the report at 9 AM.",
+      "reference": "Check the stock and send the report at 9 AM.",
+      "expectedLanguage": "ms",
+      "detectedLanguage": "ms",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "9 AM",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "stok",
+          "target": "stock",
+          "passed": true
+        },
+        {
+          "source": "laporan",
+          "target": "report",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.7356,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0087
+    },
+    {
+      "id": "en-ms-token-01",
+      "category": "token-preservation",
+      "from": "en",
+      "to": "ms",
+      "source": "Do not remove RM1,250 from the KPI total.",
+      "output": "Jangan buang RM1,250 daripada jumlah KPI.",
+      "reference": "Jangan keluarkan RM1,250 daripada jumlah KPI.",
+      "expectedLanguage": "en",
+      "detectedLanguage": "en",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "RM1,250",
+          "preserved": true
+        },
+        {
+          "token": "KPI",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "KPI",
+          "target": "KPI",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.7805,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.01
+    },
+    {
+      "id": "ms-en-safety-01",
+      "category": "instruction",
+      "from": "ms",
+      "to": "en",
+      "source": "Sahkan senarai semak keselamatan sebelum buka.",
+      "output": "Confirm the safety checklist before opening.",
+      "reference": "Verify the safety checklist before opening.",
+      "expectedLanguage": "ms",
+      "detectedLanguage": "ms",
+      "languageCorrect": true,
+      "tokenResults": [],
+      "termChecks": [
+        {
+          "source": "keselamatan",
+          "target": "safety",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.8434,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0062
+    },
+    {
+      "id": "en-ms-context-01",
+      "category": "context",
+      "from": "en",
+      "to": "ms",
+      "source": "Print both posters. Then display them in the RA area.",
+      "output": "Cetak kedua-dua poster. Kemudian pamerkan poster tersebut di kawasan RA.",
+      "reference": "Cetak kedua-dua poster. Kemudian pamerkannya di kawasan RA.",
+      "expectedLanguage": "en",
+      "detectedLanguage": "en",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "RA",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "RA",
+          "target": "RA",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.8189,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.0074
+    },
+    {
+      "id": "ms-en-admin-01",
+      "category": "instruction",
+      "from": "ms",
+      "to": "en",
+      "source": "Sediakan draf dan hantar kepada BM esok.",
+      "output": "Prepare the draft and send it to BM tomorrow.",
+      "reference": "Prepare the draft and submit it to BM tomorrow.",
+      "expectedLanguage": "ms",
+      "detectedLanguage": "ms",
+      "languageCorrect": true,
+      "tokenResults": [
+        {
+          "token": "BM",
+          "preserved": true
+        }
+      ],
+      "termChecks": [
+        {
+          "source": "BM",
+          "target": "BM",
+          "passed": true
+        }
+      ],
+      "referenceSimilarity": 0.8636,
+      "qualityDecision": "accept",
+      "qualityScore": 100,
+      "elapsedMs": 0.007
+    }
+  ]
+}

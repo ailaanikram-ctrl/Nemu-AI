@@ -1,0 +1,12 @@
+{
+  "name": "Nemu English-Malay Core Regression",
+  "version": "1.0.0",
+  "cases": [
+    {"id":"en-ms-sales-01","category":"terminology","from":"en","to":"ms","domain":"sales","source":"Prepare the KPI sales report at 6 PM.","candidate":"Sediakan laporan jualan KPI pada 6 PM.","reference":"Sediakan laporan jualan KPI pada 6 PM.","terms":[{"source":"sales report","target":"laporan jualan"},{"source":"KPI","target":"KPI"}]},
+    {"id":"ms-en-stock-01","category":"terminology","from":"ms","to":"en","domain":"inventory","source":"Semak stok dan hantar laporan pada 9 AM.","candidate":"Review the stock and submit the report at 9 AM.","reference":"Check the stock and send the report at 9 AM.","terms":[{"source":"stok","target":"stock"},{"source":"laporan","target":"report"}]},
+    {"id":"en-ms-token-01","category":"token-preservation","from":"en","to":"ms","source":"Do not remove RM1,250 from the KPI total.","candidate":"Jangan buang RM1,250 daripada jumlah KPI.","reference":"Jangan keluarkan RM1,250 daripada jumlah KPI.","terms":[{"source":"KPI","target":"KPI"}]},
+    {"id":"ms-en-safety-01","category":"instruction","from":"ms","to":"en","domain":"safety","source":"Sahkan senarai semak keselamatan sebelum buka.","candidate":"Confirm the safety checklist before opening.","reference":"Verify the safety checklist before opening.","terms":[{"source":"keselamatan","target":"safety"}]},
+    {"id":"en-ms-context-01","category":"context","from":"en","to":"ms","source":"Print both posters. Then display them in the RA area.","candidate":"Cetak kedua-dua poster. Kemudian pamerkan poster tersebut di kawasan RA.","reference":"Cetak kedua-dua poster. Kemudian pamerkannya di kawasan RA.","terms":[{"source":"RA","target":"RA"}]},
+    {"id":"ms-en-admin-01","category":"instruction","from":"ms","to":"en","domain":"administration","source":"Sediakan draf dan hantar kepada BM esok.","candidate":"Prepare the draft and send it to BM tomorrow.","reference":"Prepare the draft and submit it to BM tomorrow.","terms":[{"source":"BM","target":"BM"}]}
+  ]
+}
