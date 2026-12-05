@@ -1,0 +1,24 @@
+{
+  "summary": {
+    "majorTaskCount": 1,
+    "subtaskCount": 3,
+    "checklistCount": 0,
+    "dependencyCount": 1,
+    "milestoneCount": 0
+  },
+  "title": "Complete the report",
+  "definitionOfDone": "Complete when all 3 required subtasks and their completion criteria are finished.",
+  "dependencies": [
+    {
+      "from": "s1c1",
+      "to": "s1c2",
+      "type": "finish_to_start",
+      "source": "sequence"
+    }
+  ],
+  "criticalPath": [
+    "s1c1",
+    "s1c2"
+  ],
+  "progress": 100
+}
