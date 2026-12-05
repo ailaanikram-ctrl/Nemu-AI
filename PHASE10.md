@@ -17,3 +17,6 @@ Built:
 This is a dependency-free reference implementation. Production deployments still require real identity verification, durable telemetry and audit storage, TLS termination, secret management, infrastructure policy, backups, and jurisdiction-specific legal review.
 
 Next: Phase 11, end-user application integration and final release candidate.
+
+## Knowledge expansion
+See `KNOWLEDGE-EXPANSION.md`. Ten phases now include 100 records for each of three knowledge types per phase.

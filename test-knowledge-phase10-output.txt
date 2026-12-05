@@ -1,0 +1,12 @@
+{
+  "totals": {
+    "actionVerbs": 1000,
+    "builtInExamples": 1000,
+    "learnedPlanSeeds": 1000,
+    "locallyLearnedPlans": 0,
+    "total": 3000
+  },
+  "phaseChecks": 10,
+  "uniqueIds": 3000,
+  "learned": 1
+}
