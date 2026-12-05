@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "task": {
+    "id": "task-1",
+    "type": "actionable_task",
+    "title": "Pasang 2 salinan poster promosi di Entrance dan RA",
+    "assignedTo": "ABM",
+    "due": {
+      "date": "Esok",
+      "constraint": "Sebelum kedai dibuka",
+      "display": "Esok, sebelum kedai dibuka"
+    },
+    "priority": "High",
+    "status": "Not started",
+    "outcome": "Kedua-dua lokasi memaparkan poster promosi yang betul",
+    "checklist": [
+      "Dapatkan fail poster promosi yang diluluskan.",
+      "Cetak dua salinan.",
+      "Semak kandungan, saiz dan kualiti cetakan.",
+      "Pasang satu salinan di Entrance.",
+      "Pasang satu salinan di RA.",
+      "Ambil gambar kedua-dua lokasi.",
+      "Tandakan task selesai selepas semua pemasangan disahkan."
+    ],
+    "completionCriteria": [
+      "Poster promosi dipasang di Entrance",
+      "Poster promosi dipasang di RA",
+      "Jumlah poster promosi yang digunakan ialah 2",
+      "Poster promosi menggunakan bahan yang diluluskan",
+      "Bukti gambar tersedia"
+    ],
+    "dependencies": [
+      {
+        "step": "Pasang satu salinan di Entrance.",
+        "dependsOn": "Cetak dua salinan.",
+        "type": "finish_to_start"
+      }
+    ],
+    "context": [
+      "Poster promo belum naik."
+    ],
+    "questions": [],
+    "confidence": {
+      "title": 0.98,
+      "assignedTo": 0.98,
+      "due": 0.9,
+      "outcome": 0.98,
+      "checklist": 0.9,
+      "overall": 0.98
+    }
+  }
+}
