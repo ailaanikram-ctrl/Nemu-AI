@@ -1,4 +1,3 @@
-
 import{stage}from'./contracts.js';
 export class RetrievalEngine{constructor({providers=[]}={}){this.providers=providers}addProvider(provider){if(!provider?.search)throw Error('Provider must implement search(query, options)');this.providers.push(provider)}async run(ctx){const lists=await Promise.all(this.providers.map(p=>p.search(ctx.normalised.text,{language:ctx.normalised.language,limit:20})));const fused=rrf(lists);return stage(ctx,'retrieved',{retrieval:{matches:fused.slice(0,20),providerCount:this.providers.length}})}}
 function rrf(lists,k=60){const m=new Map();lists.forEach((list,li)=>(list||[]).forEach((x,i)=>{const id=x.id||`${li}:${i}`,v=m.get(id)||{...x,id,score:0};v.score+=1/(k+i+1);m.set(id,v)}));return[...m.values()].sort((a,b)=>b.score-a.score||String(a.id).localeCompare(String(b.id)))}

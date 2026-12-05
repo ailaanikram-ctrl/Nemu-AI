@@ -1,35 +1,11 @@
-# Nemu Engine Suite V35.1 Rewired
+# Nemu V36: Tasks That Matter
 
-This is the canonical, cleaned Nemu engine package reconstructed from the source dump.
+V36 adds `TaskWorthinessEngine` between outcome grouping and task construction.
 
-## Integrated pipeline
+Pipeline:
 
-`input -> normalization -> discourse -> extraction -> retrieval -> outcome grouping -> task construction -> confidence -> validation`
+input -> normalize -> discourse -> extract -> retrieve -> outcomes -> **worthiness** -> construct -> confidence -> validate
 
-Learning is connected to retrieval through `LearningEngine.provider()`. Approved corrections become retrievable plans on the next interpretation. `EventBus` publishes pipeline and per-engine lifecycle events.
+The worthiness layer returns CREATE, CLARIFY, or IGNORE and records the reasons and score. Context-only statements are kept out of the task list. Deadlines, commitments, consequences, controls, and fallback dependencies increase task worthiness.
 
-## Structure
-
-- `src/orchestrator.js`: single entry point and engine wiring
-- `src/index.js`: public exports
-- `src/contracts.js`: shared envelope, stages, contract errors
-- `src/event-bus.js`: integration events
-- `src/*-engine.js`: one responsibility per engine
-- `tests/integration.test.mjs`: end-to-end task creation and learning test
-- `tests/lifecycle.test.mjs`: verifies all engines, stages, and events are connected
-
-## Run
-
-```bash
-npm test
-```
-
-## Basic use
-
-```js
-import { NemuEngineSuite } from './src/index.js';
-
-const nemu = new NemuEngineSuite();
-const result = await nemu.interpret('Prepare and submit the daily report by 5 pm.');
-console.log(result.tasks);
-```
+Run: `npm test`

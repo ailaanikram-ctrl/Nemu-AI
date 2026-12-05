@@ -1,2 +1,1 @@
-
 export class ConfidenceEngine{run(ctx){for(const t of ctx.tasks){const c={title:t.title&&!/required work$/i.test(t.title)?.9:.45,owner:t.assignedTo?.length?.valueOf()?0.95:.2,schedule:t.due||t.recurrence?.frequency?.length?.valueOf()?.9:.25,outcome:t.outcome?.length>20?.9:.5,checklist:t.checklist?.length>=3?.9:.5,criteria:t.completionCriteria?.length>=2?.9:.45};c.overall=round(c.title*.2+c.owner*.15+c.schedule*.15+c.outcome*.2+c.checklist*.15+c.criteria*.15);t.confidence=c}return ctx}}function round(x){return Math.round(x*1000)/1000}
