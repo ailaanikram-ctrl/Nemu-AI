@@ -1,30 +1,35 @@
-# Nemu Engine Suite V35
+# Nemu Engine Suite V35.1 Rewired
 
-Engine-only package. No knowledge batches, generated examples, UI, or task input library are included.
+This is the canonical, cleaned Nemu engine package reconstructed from the source dump.
 
-## Engines
-1. NormalizationEngine
-2. DiscourseEngine
-3. ExtractionEngine
-4. RetrievalEngine
-5. OutcomeEngine
-6. TaskConstructionEngine
-7. ConfidenceEngine
-8. ValidationEngine
-9. LearningEngine
-10. EventBus and NemuEngineSuite orchestrator
+## Integrated pipeline
 
-## Pipeline
-Raw text -> normalise -> classify clauses -> extract facts -> retrieve knowledge -> group shared outcomes -> construct real tasks -> score confidence -> validate -> optionally learn approved corrections.
+`input -> normalization -> discourse -> extraction -> retrieval -> outcome grouping -> task construction -> confidence -> validation`
 
-## Core rules
-- One shared outcome becomes one task.
-- Conditional clauses become fallback procedures.
-- Control clauses become checklist or completion criteria.
-- Context is never promoted to a task by itself.
-- Missing owner or schedule creates a targeted clarification question.
-- Only approved corrections enter the learning store.
-- Retrieval providers use a common `search(query, options)` contract.
-- Every stage emits lifecycle events for future integrations.
+Learning is connected to retrieval through `LearningEngine.provider()`. Approved corrections become retrievable plans on the next interpretation. `EventBus` publishes pipeline and per-engine lifecycle events.
 
-Run `npm test` to verify cross-engine integration.
+## Structure
+
+- `src/orchestrator.js`: single entry point and engine wiring
+- `src/index.js`: public exports
+- `src/contracts.js`: shared envelope, stages, contract errors
+- `src/event-bus.js`: integration events
+- `src/*-engine.js`: one responsibility per engine
+- `tests/integration.test.mjs`: end-to-end task creation and learning test
+- `tests/lifecycle.test.mjs`: verifies all engines, stages, and events are connected
+
+## Run
+
+```bash
+npm test
+```
+
+## Basic use
+
+```js
+import { NemuEngineSuite } from './src/index.js';
+
+const nemu = new NemuEngineSuite();
+const result = await nemu.interpret('Prepare and submit the daily report by 5 pm.');
+console.log(result.tasks);
+```

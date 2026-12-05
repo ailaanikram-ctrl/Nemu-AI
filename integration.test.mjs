@@ -1,3 +1,4 @@
+
 import{NemuEngineSuite}from'../src/index.js';
 const suite=new NemuEngineSuite();
 const result=await suite.interpret(`Effective today, all stores are required to complete the daily sales data entry every night during closing.
