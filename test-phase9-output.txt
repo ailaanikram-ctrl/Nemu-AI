@@ -6,34 +6,34 @@
     "termAccuracy": 1,
     "referenceSimilarity": 0.8403,
     "averageQualityScore": 100,
-    "averageMs": 0.2429,
-    "p95Ms": 0.8286,
+    "averageMs": 0.2144,
+    "p95Ms": 0.8481,
     "categoryBreakdown": {
       "terminology": {
         "count": 2,
         "passRate": 1,
-        "averageMs": 0.6251
+        "averageMs": 0.5448
       },
       "token-preservation": {
         "count": 1,
         "passRate": 1,
-        "averageMs": 0.0518
+        "averageMs": 0.0447
       },
       "instruction": {
         "count": 2,
         "passRate": 1,
-        "averageMs": 0.0581
+        "averageMs": 0.0569
       },
       "context": {
         "count": 1,
         "passRate": 1,
-        "averageMs": 0.0392
+        "averageMs": 0.038
       }
     }
   },
   "comparison": {
     "baseline": "baseline",
-    "current": "2026-12-05T01:34:07.166Z",
+    "current": "2026-12-05T01:36:04.033Z",
     "changes": {
       "languageAccuracy": 0,
       "tokenPreservation": 0,

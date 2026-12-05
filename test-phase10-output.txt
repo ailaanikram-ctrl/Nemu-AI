@@ -1,0 +1,48 @@
+{
+  "redacted": {
+    "email": "[REDACTED]",
+    "token": "[REDACTED]",
+    "text": "Call [PHONE]"
+  },
+  "telemetry": 2,
+  "audit": 2,
+  "limited": 429,
+  "health": {
+    "status": "degraded",
+    "service": "nemu",
+    "environment": "development",
+    "release": "v26",
+    "uptimeSeconds": 0,
+    "checks": [
+      {
+        "name": "db",
+        "ok": true,
+        "detail": null
+      },
+      {
+        "name": "provider",
+        "ok": false,
+        "detail": "secret token [TOKEN]"
+      }
+    ],
+    "features": {
+      "beta": true
+    }
+  },
+  "snapshot": {
+    "service": "nemu",
+    "environment": "development",
+    "release": "v26",
+    "timestamp": "1970-01-01T00:16:40.000Z",
+    "metrics": {
+      "translate.duration_ms": {
+        "count": 2,
+        "average": 0,
+        "min": 0,
+        "max": 0,
+        "p95": 0
+      },
+      "translate.ok": 2
+    }
+  }
+}

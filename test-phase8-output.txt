@@ -1,7 +1,7 @@
 {
   "evaluation": {
-    "id": "66793a1b-f328-4e77-b2cd-6cec25902e7e",
-    "createdAt": "2026-12-05T01:34:07.051Z",
+    "id": "9f1c138a-2c32-41e7-8d65-deeaf8e31962",
+    "createdAt": "2026-12-05T01:36:03.868Z",
     "from": "en",
     "to": "ms",
     "domain": "general",
@@ -9,7 +9,7 @@
     "target": "Hantar pada 6 PM. Buang RM1,250.",
     "errors": [
       {
-        "id": "24dfdd3c-fc90-40c4-be2a-91ae7e3fde88",
+        "id": "c879088e-ac48-45fb-9430-ed8821865aec",
         "dimension": "accuracy",
         "type": "omission",
         "severity": "major",
@@ -17,7 +17,7 @@
         "data": {}
       },
       {
-        "id": "219c97ef-4914-4369-a080-b1f94ed9c292",
+        "id": "6f4dfdef-2d01-4e6f-bdaf-ed5a297e804d",
         "dimension": "accuracy",
         "type": "mistranslation",
         "severity": "critical",
@@ -25,7 +25,7 @@
         "data": {}
       },
       {
-        "id": "ee626871-b194-4c15-b2c2-82c26f301048",
+        "id": "df1cca62-9afc-449f-8d16-9fdab6ea37c8",
         "dimension": "terminology",
         "type": "termbase",
         "severity": "major",
@@ -55,7 +55,7 @@
     "type": "exact",
     "translation": "Sediakan laporan jualan",
     "confidence": 1,
-    "correctionId": "5547100a-9f88-4455-89c9-48b4d9776f27"
+    "correctionId": "6db429d5-8727-4649-97f8-72a78a6dc2df"
   },
   "applied": {
     "text": "Sediakan laporan jualan",
@@ -87,7 +87,7 @@
         "to": "ms",
         "domain": "sales",
         "count": 1,
-        "updatedAt": "2026-12-05T01:34:07.051Z"
+        "updatedAt": "2026-12-05T01:36:03.868Z"
       }
     ]
   }
