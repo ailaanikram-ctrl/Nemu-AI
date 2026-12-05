@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "result": {
+    "version": 34,
+    "mode": "outcome_first",
+    "sourceText": "Effective today, all stores are required to complete the daily sales data entry every night during closing.\nIf there are any issues or you are unable to complete the data entry during closing, please ensure that all sales data is updated in the DSR file.\nConfirm timely submission and avoid any delays.",
+    "tasks": [
+      {
+        "id": "outcome-task-1",
+        "type": "actionable_task",
+        "title": "Complete and submit the daily sales data during store closing",
+        "assignedTo": "All Stores",
+        "due": "Every night during store closing",
+        "recurrence": {
+          "frequency": "Daily",
+          "starts": "Today",
+          "timing": "During store closing"
+        },
+        "priority": "Critical",
+        "status": "Not started",
+        "outcome": "The daily sales record is complete, the DSR file is current, and the submission is confirmed on time.",
+        "checklist": [
+          "Gather the complete sales figures for the day.",
+          "Enter the daily sales data during store closing.",
+          "Check the entered figures against the source records.",
+          "Ensure the DSR file contains the latest sales data.",
+          "If normal data entry cannot be completed, update all sales data directly in the DSR file.",
+          "Submit the completed daily sales entry.",
+          "Confirm that the submission was completed on time."
+        ],
+        "completionCriteria": [
+          "All daily sales figures have been entered.",
+          "The figures match the available source records.",
+          "The DSR file contains the latest sales data.",
+          "The submission is completed during store closing.",
+          "Submission confirmation is available."
+        ],
+        "fallbackProcedure": [
+          "If the normal closing entry cannot be completed, update all sales data in the DSR file before submission."
+        ],
+        "context": [],
+        "questions": [],
+        "source": "instruction",
+        "confidence": {
+          "outcomeGrouping": 0.96,
+          "title": 0.95,
+          "checklist": 0.92,
+          "overall": 0.94
+        }
+      }
+    ],
+    "rejectedTaskCandidates": [
+      {
+        "text": "If there are any issues or you are unable to complete the data entry during closing, please ensure that all sales data is updated in the DSR file.",
+        "reason": "Conditional fallback merged into the main task"
+      },
+      {
+        "text": "Confirm timely submission and avoid any delays.",
+        "reason": "Completion control converted to checklist and completion criteria"
+      }
+    ],
+    "diagnostics": {
+      "clauseCount": 3,
+      "primaryActionCount": 1,
+      "fallbackCount": 1,
+      "controlCount": 1,
+      "outputTaskCount": 1,
+      "mergedIntoSharedOutcome": true
+    }
+  }
+}
