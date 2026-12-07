@@ -59,7 +59,7 @@ function refresh() {
 }
 
 async function api(path, opts = {}, canRetry = true) {
-  const publicAuth = path.startsWith('/auth/v1/signup') || path.startsWith('/auth/v1/token');
+  const publicAuth = ['/auth/v1/signup', '/auth/v1/token', '/auth/v1/otp', '/auth/v1/verify'].some((p) => path.startsWith(p));
   if (!publicAuth && _session?.expires_at && _session.expires_at - 60 < Date.now() / 1000) await refresh();
   const headers = { apikey: SB_KEY, 'Content-Type': 'application/json', ...(opts.headers || {}) };
   if (!publicAuth && _session?.access_token) headers.Authorization = `Bearer ${_session.access_token}`;
@@ -89,6 +89,21 @@ export async function signIn(email, password) {
     body: JSON.stringify({ email, password }),
   });
   adopt(data);
+  return data;
+}
+
+/** Hantar kod sekali guna ke emel. Pengguna baharu dicipta automatik. */
+export async function sendOtp(email) {
+  await api('/auth/v1/otp', { method: 'POST', body: JSON.stringify({ email, create_user: true }) });
+}
+
+/** Sahkan kod 6-8 digit; jika betul, sesi terus dibuat. */
+export async function verifyOtp(email, token) {
+  const data = await api('/auth/v1/verify', {
+    method: 'POST',
+    body: JSON.stringify({ type: 'email', email, token: String(token).replace(/\s+/g, '') }),
+  });
+  if (!adopt(data)) throw new Error('Kod tidak sah atau sudah tamat.');
   return data;
 }
 
