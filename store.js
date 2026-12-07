@@ -8,6 +8,7 @@ const BLANK = {
   version: 2,
   tasks: [],
   countdowns: [],
+  deleted: [],
   settings: {
     theme: 'auto',
     language: 'ms',
@@ -27,6 +28,7 @@ function read() {
           ...BLANK,
           ...data,
           countdowns: Array.isArray(data.countdowns) ? data.countdowns : [],
+          deleted: Array.isArray(data.deleted) ? data.deleted : [],
           settings: { ...BLANK.settings, ...(data.settings || {}) }
         };
       }
@@ -84,6 +86,16 @@ function write(state) {
 let state = read();
 const listeners = new Set();
 
+/** Catat padaman supaya peranti lain tidak menghidupkan semula item yang sudah dipadam. */
+function tombstone(ids) {
+  const at = new Date().toISOString();
+  const cutoff = Date.now() - 90 * 864e5;
+  const keep = state.deleted.filter((d) => Date.parse(d.at) > cutoff && !ids.includes(d.id));
+  state.deleted = [...keep, ...ids.map((id) => ({ id, at }))];
+}
+
+const stamp = (x) => Date.parse(x && (x.updatedAt || x.createdAt)) || 0;
+
 function commit() {
   write(state);
   for (const fn of listeners) fn(state);
@@ -99,7 +111,8 @@ export const store = {
     const incoming = Array.isArray(tasks) ? tasks : [tasks];
     const fresh = incoming.filter((t) => t && t.title && !state.tasks.some((x) => x.id === t.id));
     if (!fresh.length) return [];
-    state.tasks = [...fresh, ...state.tasks];
+    const now = new Date().toISOString();
+    state.tasks = [...fresh.map((t) => ({ ...t, updatedAt: t.updatedAt || now })), ...state.tasks];
     commit();
     return fresh;
   },
@@ -114,17 +127,19 @@ export const store = {
 
   remove(id) {
     state.tasks = state.tasks.filter((t) => t.id !== id);
+    tombstone([id]);
     commit();
   },
 
   clearDone() {
+    tombstone(state.tasks.filter((t) => t.status === 'done').map((t) => t.id));
     state.tasks = state.tasks.filter((t) => t.status !== 'done');
     commit();
   },
 
   addCountdown(countdown) {
     const id = `cd-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-    state.countdowns = [...state.countdowns, { ...countdown, id, createdAt: new Date().toISOString() }];
+    state.countdowns = [...state.countdowns, { ...countdown, id, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }];
     commit();
     return id;
   },
@@ -132,13 +147,14 @@ export const store = {
   updateCountdown(id, patch) {
     const index = state.countdowns.findIndex((c) => c.id === id);
     if (index < 0) return null;
-    state.countdowns[index] = { ...state.countdowns[index], ...patch };
+    state.countdowns[index] = { ...state.countdowns[index], ...patch, updatedAt: new Date().toISOString() };
     commit();
     return state.countdowns[index];
   },
 
   removeCountdown(id) {
     state.countdowns = state.countdowns.filter((c) => c.id !== id);
+    tombstone([id]);
     commit();
   },
 
@@ -149,13 +165,49 @@ export const store = {
 
   replaceAll(data) {
     if (!data || !Array.isArray(data.tasks)) throw new Error('Fail sandaran tidak sah.');
+    const kept = new Set([...(data.tasks || []), ...(Array.isArray(data.countdowns) ? data.countdowns : [])].map((x) => x.id));
+    const gone = [...state.tasks, ...state.countdowns].map((x) => x.id).filter((id) => !kept.has(id));
     state = {
       ...BLANK,
       ...data,
       countdowns: Array.isArray(data.countdowns) ? data.countdowns : [],
+      deleted: Array.isArray(data.deleted) ? data.deleted : [],
       settings: { ...BLANK.settings, ...(data.settings || {}) }
     };
+    if (gone.length) tombstone(gone);
     commit();
+  },
+
+  /** Gabung data awan ke dalam data tempatan: item terbaharu menang, padaman dihormati.
+      Tetapan peranti (bahasa, tema, penggera) tidak disentuh. Pulang true jika ada perubahan. */
+  merge(remote) {
+    if (!remote || !Array.isArray(remote.tasks)) return false;
+    const before = JSON.stringify([state.tasks, state.countdowns, state.deleted]);
+    const tombs = new Map();
+    for (const d of [...state.deleted, ...(Array.isArray(remote.deleted) ? remote.deleted : [])]) {
+      const prev = tombs.get(d.id);
+      if (!prev || Date.parse(d.at) > Date.parse(prev.at)) tombs.set(d.id, d);
+    }
+    const combine = (a, b) => {
+      const byId = new Map();
+      for (const x of [...a, ...b]) {
+        if (!x || !x.id) continue;
+        const prev = byId.get(x.id);
+        if (!prev || stamp(x) > stamp(prev)) byId.set(x.id, x);
+      }
+      return [...byId.values()].filter((x) => {
+        const d = tombs.get(x.id);
+        return !d || stamp(x) > Date.parse(d.at);
+      });
+    };
+    const cutoff = Date.now() - 90 * 864e5;
+    state.tasks = combine(state.tasks, remote.tasks).sort((a, b) => Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0));
+    state.countdowns = combine(state.countdowns, Array.isArray(remote.countdowns) ? remote.countdowns : [])
+      .sort((a, b) => Date.parse(a.createdAt || 0) - Date.parse(b.createdAt || 0));
+    state.deleted = [...tombs.values()].filter((d) => Date.parse(d.at) > cutoff);
+    if (JSON.stringify([state.tasks, state.countdowns, state.deleted]) === before) return false;
+    commit();
+    return true;
   },
 
   snapshot() { return structuredClone(state); },
