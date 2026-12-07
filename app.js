@@ -4,7 +4,8 @@ import { store } from './store.js';
 import { t, setLanguage, getCurrentLanguage } from './i18n.js';
 import { ICON } from './icons.js';
 import { openCrop } from './crop.js';
-import { loadSession, getSession, signIn, signUp, verifyOtp, signOut, persistSession, pushSnapshot, pullSnapshot } from './supabase.js';
+import { loadSession, getSession, signIn, signUp, signOut, persistSession, pushSnapshot, pullSnapshot } from './supabase.js';
+import { sendVerificationEmail } from './brevo.js';
 
 loadSession();
 const icon = (name, cls='') => `<span class="ic ${cls}">${ICON[name]||''}</span>`;
@@ -174,7 +175,7 @@ function bindSettingsEvents(){
   const pullOnLogin=async()=>{const row=await pullSnapshot();if(row?.data){store.replaceAll(row.data);refreshUI();}};
   const sbAction=async(fn,label,afterFn)=>{try{await fn();persistSession();if(afterFn)await afterFn().catch(()=>{});renderSettings();toast(label);}catch(e){toast(e.message||t('toast_error'));}};
   $('#sbSignIn')?.addEventListener('click',()=>{const em=$('#sbEmail')?.value.trim(),pw=$('#sbPass')?.value;if(!em||!pw)return;sbAction(()=>signIn(em,pw),lang==='ms'?'Log masuk berjaya':'Signed in',pullOnLogin);});
-  $('#sbSignUp')?.addEventListener('click',async()=>{const em=$('#sbEmail')?.value.trim(),pw=$('#sbPass')?.value;if(!em||!pw)return;try{await signUp(em,pw);if(!getSession()){const code=prompt(lang==='ms'?'Masukkan kod yang dihantar ke emel anda':'Enter the code sent to your email');if(!code)return;await verifyOtp(em,code.trim());}persistSession();await pullOnLogin().catch(()=>{});renderSettings();toast(lang==='ms'?'Akaun dicipta':'Account created');}catch(e){toast(e.message||t('toast_error'));}});
+  $('#sbSignUp')?.addEventListener('click',()=>{const em=$('#sbEmail')?.value.trim(),pw=$('#sbPass')?.value;if(!em||!pw)return;sbAction(()=>signUp(em,pw),lang==='ms'?'Akaun dicipta':'Account created',async()=>{await pullOnLogin().catch(()=>{});sendVerificationEmail(em,window.location.origin).catch(()=>{});});});
   $('#signOutRow')?.addEventListener('click',()=>sbAction(signOut,lang==='ms'?'Log keluar':'Signed out'));
   $('#pushRow')?.addEventListener('click',async()=>{try{await pushSnapshot(store.snapshot());toast(lang==='ms'?'Data ditolak ke awan':'Pushed to cloud');}catch(e){toast(e.message);}});
   $('#pullRow')?.addEventListener('click',async()=>{try{const row=await pullSnapshot();if(!row){toast(lang==='ms'?'Tiada data di awan.':'No cloud data found.');return;}store.replaceAll(row.data);toast(lang==='ms'?'Data ditarik dari awan':'Pulled from cloud');refreshUI();}catch(e){toast(e.message);}});
