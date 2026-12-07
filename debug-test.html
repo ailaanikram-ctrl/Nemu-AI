@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Nemu Debug Test</title>
+  <style>
+    body { font-family: system-ui; padding: 20px; max-width: 800px; margin: 0 auto; }
+    .console { background: #000; color: #0f0; padding: 15px; border-radius: 8px;
+               font-family: monospace; font-size: 12px; max-height: 400px; overflow-y: auto; }
+    .error { color: #f00; }
+    .info { color: #0ff; }
+    button { margin: 10px 5px; padding: 10px 20px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Nemu Supabase Debug Test</h1>
+  <p>Open browser console (F12) to see detailed logs</p>
+
+  <div>
+    <button onclick="testURLConstruction()">Test URL Construction</button>
+    <button onclick="testDateCreation()">Test Date.toISOString()</button>
+    <button onclick="testFetchBasic()">Test Basic Fetch</button>
+    <button onclick="testSupabaseConnection()">Test Supabase Connection</button>
+  </div>
+
+  <div class="console" id="output"></div>
+
+  <script type="module">
+    const output = document.getElementById('output');
+
+    function log(msg, type = 'info') {
+      const div = document.createElement('div');
+      div.className = type;
+      div.textContent = `[${new Date().toISOString()}] ${msg}`;
+      output.appendChild(div);
+      console.log(msg);
+    }
+
+    window.testURLConstruction = function() {
+      output.innerHTML = '';
+      log('Testing URL construction...');
+
+      const URL = 'https://jhpvoyxyctcnldngtfks.supabase.co';
+      const path = '/rest/v1/nemu_snapshots';
+
+      try {
+        const fullUrl = `${URL}${path}`;
+        log(`✓ URL constructed: ${fullUrl}`);
+
+        // Test URL object
+        const urlObj = new URL(fullUrl);
+        log(`✓ URL object created: ${urlObj.href}`);
+      } catch (error) {
+        log(`✗ URL construction failed: ${error.message}`, 'error');
+        log(`Error stack: ${error.stack}`, 'error');
+      }
+    };
+
+    window.testDateCreation = function() {
+      output.innerHTML = '';
+      log('Testing Date.toISOString()...');
+
+      try {
+        const timestamp = new Date().toISOString();
+        log(`✓ Timestamp created: ${timestamp}`);
+
+        // Test parsing back
+        const parsed = new Date(timestamp);
+        log(`✓ Timestamp parsed: ${parsed.toISOString()}`);
+      } catch (error) {
+        log(`✗ Date creation failed: ${error.message}`, 'error');
+        log(`Error name: ${error.name}`, 'error');
+        log(`Error stack: ${error.stack}`, 'error');
+      }
+    };
+
+    window.testFetchBasic = function() {
+      output.innerHTML = '';
+      log('Testing basic fetch...');
+
+      fetch('https://httpbin.org/get')
+        .then(res => {
+          log(`✓ Fetch successful: ${res.status}`);
+          return res.json();
+        })
+        .then(data => {
+          log(`✓ JSON parsed: ${JSON.stringify(data).substring(0, 100)}...`);
+        })
+        .catch(error => {
+          log(`✗ Fetch failed: ${error.message}`, 'error');
+          log(`Error name: ${error.name}`, 'error');
+          log(`Error stack: ${error.stack}`, 'error');
+        });
+    };
+
+    window.testSupabaseConnection = async function() {
+      output.innerHTML = '';
+      log('Testing Supabase connection...');
+
+      const URL = 'https://jhpvoyxyctcnldngtfks.supabase.co';
+      const KEY = 'sb_publishable_9P3nAspwJ-uvxoW32bcJFw_ln_2O17a';
+
+      try {
+        log('Making request to Supabase...');
+        const res = await fetch(`${URL}/rest/v1/`, {
+          headers: {
+            'apikey': KEY,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        log(`✓ Response status: ${res.status}`);
+        log(`✓ Response headers: ${JSON.stringify([...res.headers.keys()])}`);
+
+        if (!res.ok) {
+          const text = await res.text();
+          log(`Response body: ${text}`, 'error');
+        }
+      } catch (error) {
+        log(`✗ Supabase connection failed: ${error.message}`, 'error');
+        log(`Error name: ${error.name}`, 'error');
+        log(`Error stack: ${error.stack}`, 'error');
+      }
+    };
+  </script>
+</body>
+</html>

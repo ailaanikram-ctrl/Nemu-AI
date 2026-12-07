@@ -11,15 +11,54 @@ const TABLE = 'nemu_snapshots';
 let _session = null;
 
 async function api(path, opts = {}) {
-  const headers = {
-    'apikey': KEY,
-    'Content-Type': 'application/json',
-    ...(opts.headers || {}),
-  };
-  if (_session?.access_token) headers['Authorization'] = `Bearer ${_session.access_token}`;
-  const res = await fetch(`${URL}${path}`, { ...opts, headers });
-  if (!res.ok) throw new Error(await res.text());
-  return res.status === 204 ? null : res.json();
+  try {
+    // Validate URL construction
+    if (!URL || typeof URL !== 'string' || !URL.startsWith('https://')) {
+      throw new Error(`[supabase.js] Invalid SUPABASE_URL: "${URL}"`);
+    }
+    if (!path || typeof path !== 'string') {
+      throw new Error(`[supabase.js] Invalid path: "${path}"`);
+    }
+
+    const fullUrl = `${URL}${path}`;
+    console.log(`[supabase.js] API call: ${opts.method || 'GET'} ${fullUrl}`);
+
+    const headers = {
+      'apikey': KEY,
+      'Content-Type': 'application/json',
+      ...(opts.headers || {}),
+    };
+
+    if (_session?.access_token) {
+      headers['Authorization'] = `Bearer ${_session.access_token}`;
+    }
+
+    // Log request details
+    console.log('[supabase.js] Request headers:', JSON.stringify(Object.keys(headers)));
+    if (opts.body) {
+      console.log('[supabase.js] Request body length:', opts.body.length);
+    }
+
+    const res = await fetch(fullUrl, { ...opts, headers });
+
+    console.log(`[supabase.js] Response status: ${res.status}`);
+
+    if (!res.ok) {
+      const errorText = await res.text();
+      console.error(`[supabase.js] API error: ${res.status} ${errorText}`);
+      throw new Error(errorText);
+    }
+
+    const result = res.status === 204 ? null : await res.json();
+    console.log('[supabase.js] API call successful');
+    return result;
+  } catch (error) {
+    console.error('[supabase.js] api() caught error:', error);
+    console.error('[supabase.js] Error name:', error.name);
+    console.error('[supabase.js] Error message:', error.message);
+    console.error('[supabase.js] Error stack:', error.stack);
+    throw error;
+  }
 }
 
 export async function signUp(email, password) {
@@ -27,20 +66,7 @@ export async function signUp(email, password) {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   });
-  // Jika Supabase hanya hantar kod (belum ada sesi), kekalkan tiada sesi sehingga kod disahkan.
-  const session = data?.session || data;
-  _session = session?.access_token ? session : null;
-  return data;
-}
-
-/** Sahkan kod OTP yang dihantar ke emel semasa pendaftaran. */
-export async function verifyOtp(email, token) {
-  const data = await api('/auth/v1/verify', {
-    method: 'POST',
-    body: JSON.stringify({ type: 'signup', email, token: String(token).replace(/\s+/g, '') }),
-  });
-  if (!data?.access_token) throw new Error('Kod tidak sah atau sudah tamat.');
-  _session = data;
+  _session = data?.session || data;
   return data;
 }
 
@@ -75,21 +101,98 @@ export function persistSession() {
 /* ---- sync ---- */
 
 export async function pushSnapshot(snapshot) {
-  if (!_session?.user?.id) throw new Error('Tidak log masuk.');
-  const uid = _session.user.id;
-  await api(`/rest/v1/${TABLE}?user_id=eq.${uid}`, {
-    method: 'DELETE',
-    headers: { 'Prefer': 'return=minimal' },
-  });
-  await api(`/rest/v1/${TABLE}`, {
-    method: 'POST',
-    headers: { 'Prefer': 'return=minimal' },
-    body: JSON.stringify({ user_id: uid, data: snapshot, updated_at: new Date().toISOString() }),
-  });
+  try {
+    console.log('[supabase.js] pushSnapshot() called');
+
+    if (!_session?.user?.id) {
+      console.error('[supabase.js] pushSnapshot: No session or user ID');
+      throw new Error('Tidak log masuk.');
+    }
+
+    const uid = _session.user.id;
+    console.log('[supabase.js] User ID:', uid);
+    console.log('[supabase.js] Snapshot keys:', Object.keys(snapshot || {}));
+
+    // Validate snapshot before sending
+    if (!snapshot || typeof snapshot !== 'object') {
+      throw new Error(`[supabase.js] Invalid snapshot: ${typeof snapshot}`);
+    }
+
+    // Step 1: Delete existing snapshot
+    console.log('[supabase.js] Step 1: Deleting existing snapshot');
+    await api(`/rest/v1/${TABLE}?user_id=eq.${uid}`, {
+      method: 'DELETE',
+      headers: { 'Prefer': 'return=minimal' },
+    });
+    console.log('[supabase.js] Delete successful');
+
+    // Step 2: Insert new snapshot with validated timestamp
+    console.log('[supabase.js] Step 2: Inserting new snapshot');
+    let timestamp;
+    try {
+      timestamp = new Date().toISOString();
+      console.log('[supabase.js] Generated timestamp:', timestamp);
+    } catch (dateError) {
+      console.error('[supabase.js] Date creation failed:', dateError);
+      throw new Error(`[supabase.js] Failed to create timestamp: ${dateError.message}`);
+    }
+
+    const payload = {
+      user_id: uid,
+      data: snapshot,
+      updated_at: timestamp
+    };
+
+    console.log('[supabase.js] Payload structure:', {
+      user_id: typeof payload.user_id,
+      data: typeof payload.data,
+      updated_at: typeof payload.updated_at
+    });
+
+    await api(`/rest/v1/${TABLE}`, {
+      method: 'POST',
+      headers: { 'Prefer': 'return=minimal' },
+      body: JSON.stringify(payload),
+    });
+
+    console.log('[supabase.js] pushSnapshot completed successfully');
+  } catch (error) {
+    console.error('[supabase.js] pushSnapshot failed:', error);
+    console.error('[supabase.js] Error name:', error.name);
+    console.error('[supabase.js] Error message:', error.message);
+    console.error('[supabase.js] Error stack:', error.stack);
+    throw error;
+  }
 }
 
 export async function pullSnapshot() {
-  if (!_session?.user?.id) throw new Error('Tidak log masuk.');
-  const rows = await api(`/rest/v1/${TABLE}?user_id=eq.${_session.user.id}&select=data,updated_at&limit=1`);
-  return rows?.[0] ?? null;
+  try {
+    console.log('[supabase.js] pullSnapshot() called');
+
+    if (!_session?.user?.id) {
+      console.error('[supabase.js] pullSnapshot: No session or user ID');
+      throw new Error('Tidak log masuk.');
+    }
+
+    const userId = _session.user.id;
+    console.log('[supabase.js] User ID:', userId);
+
+    const rows = await api(`/rest/v1/${TABLE}?user_id=eq.${userId}&select=data,updated_at&limit=1`);
+
+    console.log('[supabase.js] Rows received:', rows ? rows.length : 0);
+    if (rows && rows[0]) {
+      console.log('[supabase.js] First row keys:', Object.keys(rows[0]));
+      console.log('[supabase.js] updated_at value:', rows[0].updated_at);
+    }
+
+    const result = rows?.[0] ?? null;
+    console.log('[supabase.js] pullSnapshot completed, result:', result ? 'found' : 'null');
+    return result;
+  } catch (error) {
+    console.error('[supabase.js] pullSnapshot failed:', error);
+    console.error('[supabase.js] Error name:', error.name);
+    console.error('[supabase.js] Error message:', error.message);
+    console.error('[supabase.js] Error stack:', error.stack);
+    throw error;
+  }
 }

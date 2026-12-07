@@ -41,13 +41,34 @@ function renderPreview(){
 }
 
 function savePreview(){
-  const bulkDue=$('#bulkDue').value?new Date($('#bulkDue').value).toISOString():null;
-  const repeat=$('#bulkRepeat').value,alarmMinutes=Number($('#bulkAlarm').value);
-  const chosen=preview.tasks.map((task,i)=>({task,i})).filter(({i})=>$(`[data-pick="${i}"]`)?.checked).map(({task,i})=>{
-    const title=$(`[data-title="${i}"]`).value.trim()||task.title,dueAt=task.dueAt||bulkDue;
-    return {...task,title,dueAt,dueDate:task.dueDate||(bulkDue?bulkDue.slice(0,10):null),repeat,alarmMinutes,dateOrigin:task.dueAt?task.dateOrigin:bulkDue?'confirmed':task.dateOrigin,warnings:dueAt?task.warnings.filter(w=>!/tarikh|masa|date|time/i.test(w)):task.warnings,checklistDone:[]};});
-  if(!chosen.length){toast(getCurrentLanguage()==='ms'?'Pilih sekurang-kurangnya satu tugasan.':'Select at least one task.');return;}
-  store.add(chosen);store.saveSettings({alarmMinutes});preview=null;$('#input').value='';renderPreview();switchView('tasks');toast(t('toast_saved'));
+  try {
+    const bulkDueValue = $('#bulkDue').value;
+    let bulkDue = null;
+
+    if (bulkDueValue) {
+      try {
+        bulkDue = new Date(bulkDueValue).toISOString();
+        console.log('[app.js] savePreview: bulkDue created:', bulkDue);
+      } catch (dateError) {
+        console.error('[app.js] savePreview: Date creation failed for bulkDue', dateError);
+        toast(getCurrentLanguage()==='ms'?'Tarikh tidak sah.':'Invalid date.');
+        return;
+      }
+    }
+
+    const repeat=$('#bulkRepeat').value,alarmMinutes=Number($('#bulkAlarm').value);
+    const chosen=preview.tasks.map((task,i)=>({task,i})).filter(({i})=>$(`[data-pick="${i}"]`)?.checked).map(({task,i})=>{
+      const title=$(`[data-title="${i}"]`).value.trim()||task.title,dueAt=task.dueAt||bulkDue;
+      return {...task,title,dueAt,dueDate:task.dueDate||(bulkDue?bulkDue.slice(0,10):null),repeat,alarmMinutes,dateOrigin:task.dueAt?task.dateOrigin:bulkDue?'confirmed':task.dateOrigin,warnings:dueAt?task.warnings.filter(w=>!/tarikh|masa|date|time/i.test(w)):task.warnings,checklistDone:[]};});
+    if(!chosen.length){toast(getCurrentLanguage()==='ms'?'Pilih sekurang-kurangnya satu tugasan.':'Select at least one task.');return;}
+    store.add(chosen);store.saveSettings({alarmMinutes});preview=null;$('#input').value='';renderPreview();switchView('tasks');toast(t('toast_saved'));
+  } catch (error) {
+    console.error('[app.js] savePreview failed:', error);
+    console.error('[app.js] Error name:', error.name);
+    console.error('[app.js] Error message:', error.message);
+    console.error('[app.js] Error stack:', error.stack);
+    toast(getCurrentLanguage()==='ms'?'Ralat menyimpan.':'Error saving.');
+  }
 }
 
 function taskCard(task){
@@ -66,7 +87,38 @@ function renderTasks(){
 }
 
 function bindTaskEvents(){
-  $$('[data-done]').forEach(box=>{box.onchange=()=>{const id=box.dataset.done,task=store.tasks.find(t=>t.id===id);if(!task)return;if(box.checked&&task.repeat!=='Does not repeat'&&task.dueAt){const next=nextOccurrence(task.dueAt,task.repeat);store.update(id,{status:'open',dueAt:next,dueDate:next.slice(0,10),checklistDone:[],lastCompletedAt:new Date().toISOString()});toast(getCurrentLanguage()==='ms'?'Siap. Dialih ke tarikh berikutnya.':'Done. Moved to next occurrence.');}else store.update(id,{status:box.checked?'done':'open'});};});
+  $$('[data-done]').forEach(box=>{box.onchange=()=>{
+    try {
+      const id=box.dataset.done,task=store.tasks.find(t=>t.id===id);
+      if(!task)return;
+      if(box.checked&&task.repeat!=='Does not repeat'&&task.dueAt){
+        console.log('[app.js] bindTaskEvents: Calculating next occurrence for task', id);
+        const next=nextOccurrence(task.dueAt,task.repeat);
+        if (!next) {
+          console.error('[app.js] bindTaskEvents: nextOccurrence returned null');
+          toast(getCurrentLanguage()==='ms'?'Ralat mengira tarikh seterusnya.':'Error calculating next date.');
+          box.checked = false;
+          return;
+        }
+        console.log('[app.js] bindTaskEvents: Next occurrence:', next);
+        let lastCompletedAt;
+        try {
+          lastCompletedAt = new Date().toISOString();
+        } catch (dateError) {
+          console.error('[app.js] bindTaskEvents: Date creation failed', dateError);
+          lastCompletedAt = null;
+        }
+        store.update(id,{status:'open',dueAt:next,dueDate:next.slice(0,10),checklistDone:[],lastCompletedAt});
+        toast(getCurrentLanguage()==='ms'?'Siap. Dialih ke tarikh berikutnya.':'Done. Moved to next occurrence.');
+      }else store.update(id,{status:box.checked?'done':'open'});
+    } catch (error) {
+      console.error('[app.js] bindTaskEvents data-done failed:', error);
+      console.error('[app.js] Error name:', error.name);
+      console.error('[app.js] Error message:', error.message);
+      console.error('[app.js] Error stack:', error.stack);
+      toast(getCurrentLanguage()==='ms'?'Ralat mengemaskini tugasan.':'Error updating task.');
+    }
+  };});
   $$('[data-step]').forEach(box=>{box.onchange=()=>{const task=store.tasks.find(t=>t.id===box.dataset.step);if(!task)return;const list=[...(task.checklistDone||[])];list[Number(box.dataset.index)]=box.checked;store.update(task.id,{checklistDone:list});};});
   $$('[data-ics]').forEach(btn=>{btn.onclick=()=>{const task=store.tasks.find(t=>t.id===btn.dataset.ics);if(!task)return;const ics=toICS(task,store.settings);if(!ics){toast(getCurrentLanguage()==='ms'?'Perlu tarikh dan masa.':'Needs date and time.');return;}const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),download:`${task.title.slice(0,30)}.ics`});a.click();URL.revokeObjectURL(a.href);};});
   $$('[data-del]').forEach(btn=>{btn.onclick=()=>{if(confirm(getCurrentLanguage()==='ms'?'Padam tugasan ini?':'Delete this task?')){store.remove(btn.dataset.del);toast(t('toast_deleted'));}};});
@@ -168,17 +220,116 @@ function bindSettingsEvents(){
   $('#langSelect')?.addEventListener('change',e=>{setLanguage(e.target.value);store.saveSettings({language:e.target.value});refreshUI();});
   $('#themeSelect')?.addEventListener('change',e=>{store.saveSettings({theme:e.target.value});applyTheme(e.target.value);});
   $('#nameInput')?.addEventListener('blur',e=>store.saveSettings({name:e.target.value.trim()}));
-  $('#backupRow')?.addEventListener('click',()=>{const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([JSON.stringify(store.snapshot(),null,2)],{type:'application/json'})),download:`nemu-backup-${new Date().toISOString().slice(0,10)}.json`});a.click();URL.revokeObjectURL(a.href);toast(t('toast_backup_downloaded'));});
+  $('#backupRow')?.addEventListener('click',()=>{
+    try {
+      let filename;
+      try {
+        filename = `nemu-backup-${new Date().toISOString().slice(0,10)}.json`;
+      } catch (dateError) {
+        console.error('[app.js] backup: Date creation failed', dateError);
+        filename = `nemu-backup-${Date.now()}.json`;
+      }
+
+      const a=Object.assign(document.createElement('a'),{
+        href:URL.createObjectURL(new Blob([JSON.stringify(store.snapshot(),null,2)],{type:'application/json'})),
+        download:filename
+      });
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast(t('toast_backup_downloaded'));
+    } catch (error) {
+      console.error('[app.js] backup failed:', error);
+      console.error('[app.js] Error name:', error.name);
+      console.error('[app.js] Error message:', error.message);
+      console.error('[app.js] Error stack:', error.stack);
+      toast(getCurrentLanguage()==='ms'?'Ralat membuat sandaran.':'Error creating backup.');
+    }
+  });
   $('#restoreRow')?.addEventListener('click',()=>$('#restoreFile').click());
   $('#restoreFile')?.addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=evt=>{try{store.replaceAll(JSON.parse(evt.target.result));toast(t('toast_restored'));refreshUI();}catch{toast(t('toast_error'));}};reader.readAsText(file);});
   $('#clearDoneRow')?.addEventListener('click',()=>{if(confirm(lang==='ms'?'Padam semua tugasan siap?':'Clear all completed tasks?')){store.clearDone();toast(t('toast_cleared'));}});
-  const pullOnLogin=async()=>{const row=await pullSnapshot();if(row?.data){store.replaceAll(row.data);refreshUI();}};
-  const sbAction=async(fn,label,afterFn)=>{try{await fn();persistSession();if(afterFn)await afterFn().catch(()=>{});renderSettings();toast(label);}catch(e){toast(e.message||t('toast_error'));}};
+  const pullOnLogin=async()=>{
+    try {
+      console.log('[app.js] pullOnLogin: Starting');
+      const row=await pullSnapshot();
+      console.log('[app.js] pullOnLogin: pullSnapshot returned', row ? 'data' : 'null');
+      if(row?.data){
+        console.log('[app.js] pullOnLogin: Calling store.replaceAll');
+        store.replaceAll(row.data);
+        refreshUI();
+        console.log('[app.js] pullOnLogin: Complete');
+      }
+    } catch(error) {
+      console.error('[app.js] pullOnLogin failed:', error);
+      console.error('[app.js] Error name:', error.name);
+      console.error('[app.js] Error message:', error.message);
+      console.error('[app.js] Error stack:', error.stack);
+      throw error;
+    }
+  };
+  const sbAction=async(fn,label,afterFn)=>{
+    try{
+      console.log('[app.js] sbAction: Starting', label);
+      await fn();
+      persistSession();
+      if(afterFn) {
+        console.log('[app.js] sbAction: Running afterFn');
+        await afterFn().catch((e)=>{
+          console.error('[app.js] sbAction afterFn error:', e);
+        });
+      }
+      renderSettings();
+      toast(label);
+      console.log('[app.js] sbAction: Complete', label);
+    }catch(e){
+      console.error('[app.js] sbAction failed:', e);
+      console.error('[app.js] Error name:', e.name);
+      console.error('[app.js] Error message:', e.message);
+      console.error('[app.js] Error stack:', e.stack);
+      toast(e.message||t('toast_error'));
+    }
+  };
   $('#sbSignIn')?.addEventListener('click',()=>{const em=$('#sbEmail')?.value.trim(),pw=$('#sbPass')?.value;if(!em||!pw)return;sbAction(()=>signIn(em,pw),lang==='ms'?'Log masuk berjaya':'Signed in',pullOnLogin);});
   $('#sbSignUp')?.addEventListener('click',()=>{const em=$('#sbEmail')?.value.trim(),pw=$('#sbPass')?.value;if(!em||!pw)return;sbAction(()=>signUp(em,pw),lang==='ms'?'Akaun dicipta':'Account created',async()=>{await pullOnLogin().catch(()=>{});sendVerificationEmail(em,window.location.origin).catch(()=>{});});});
   $('#signOutRow')?.addEventListener('click',()=>sbAction(signOut,lang==='ms'?'Log keluar':'Signed out'));
-  $('#pushRow')?.addEventListener('click',async()=>{try{await pushSnapshot(store.snapshot());toast(lang==='ms'?'Data ditolak ke awan':'Pushed to cloud');}catch(e){toast(e.message);}});
-  $('#pullRow')?.addEventListener('click',async()=>{try{const row=await pullSnapshot();if(!row){toast(lang==='ms'?'Tiada data di awan.':'No cloud data found.');return;}store.replaceAll(row.data);toast(lang==='ms'?'Data ditarik dari awan':'Pulled from cloud');refreshUI();}catch(e){toast(e.message);}});
+  $('#pushRow')?.addEventListener('click',async()=>{
+    try{
+      console.log('[app.js] Manual Push: Starting');
+      const snapshot = store.snapshot();
+      console.log('[app.js] Manual Push: Snapshot keys:', Object.keys(snapshot || {}));
+      await pushSnapshot(snapshot);
+      toast(lang==='ms'?'Data ditolak ke awan':'Pushed to cloud');
+      console.log('[app.js] Manual Push: Complete');
+    }catch(e){
+      console.error('[app.js] Manual Push failed:', e);
+      console.error('[app.js] Error name:', e.name);
+      console.error('[app.js] Error message:', e.message);
+      console.error('[app.js] Error stack:', e.stack);
+      toast(e.message);
+    }
+  });
+  $('#pullRow')?.addEventListener('click',async()=>{
+    try{
+      console.log('[app.js] Manual Pull: Starting');
+      const row=await pullSnapshot();
+      console.log('[app.js] Manual Pull: pullSnapshot returned', row ? 'data' : 'null');
+      if(!row){
+        toast(lang==='ms'?'Tiada data di awan.':'No cloud data found.');
+        return;
+      }
+      console.log('[app.js] Manual Pull: Calling store.replaceAll');
+      store.replaceAll(row.data);
+      toast(lang==='ms'?'Data ditarik dari awan':'Pulled from cloud');
+      refreshUI();
+      console.log('[app.js] Manual Pull: Complete');
+    }catch(e){
+      console.error('[app.js] Manual Pull failed:', e);
+      console.error('[app.js] Error name:', e.name);
+      console.error('[app.js] Error message:', e.message);
+      console.error('[app.js] Error stack:', e.stack);
+      toast(e.message);
+    }
+  });
 }
 
 const VIEWS={capture:{render:()=>{},title:'nav_capture',icon:'capture'},today:{render:renderToday,title:'nav_today',icon:'today'},tasks:{render:renderTasks,title:'nav_tasks',icon:'tasks'},countdown:{render:renderCountdowns,title:'nav_countdown',icon:'countdown'},settings:{render:renderSettings,title:'nav_settings',icon:'settings'}};
@@ -212,7 +363,25 @@ function init(){
   $('#input').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#understand').click();}});
   $('#search')?.addEventListener('input',renderTasks);$('#filter')?.addEventListener('change',renderTasks);
   let _pushTimer=null;
-  store.subscribe(()=>{if(view==='tasks')renderTasks();if(view==='today')renderToday();if(view==='countdown')renderCountdowns();if(getSession()){clearTimeout(_pushTimer);_pushTimer=setTimeout(()=>pushSnapshot(store.snapshot()).catch(()=>{}),2000);}});
+  store.subscribe(()=>{
+    if(view==='tasks')renderTasks();
+    if(view==='today')renderToday();
+    if(view==='countdown')renderCountdowns();
+    if(getSession()){
+      clearTimeout(_pushTimer);
+      _pushTimer=setTimeout(()=>{
+        console.log('[app.js] Auto-push: Starting (2s after change)');
+        const snapshot = store.snapshot();
+        console.log('[app.js] Auto-push: Snapshot keys:', Object.keys(snapshot || {}));
+        pushSnapshot(snapshot).catch((e)=>{
+          console.error('[app.js] Auto-push failed:', e);
+          console.error('[app.js] Error name:', e.name);
+          console.error('[app.js] Error message:', e.message);
+          console.error('[app.js] Error stack:', e.stack);
+        });
+      },2000);
+    }
+  });
   switchView('capture');
   if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }

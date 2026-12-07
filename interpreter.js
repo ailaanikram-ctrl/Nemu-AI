@@ -241,9 +241,45 @@ export function parseDate(text, now = new Date()) {
 }
 
 function combine(dateStr, time) {
-  if (!dateStr || !time) return null;
-  const [y, m, d] = dateStr.split('-').map(Number);
-  return new Date(y, m - 1, d, time.hour, time.minute, 0, 0).toISOString();
+  try {
+    if (!dateStr || !time) return null;
+
+    // Validate time object
+    if (typeof time.hour !== 'number' || typeof time.minute !== 'number') {
+      console.error('[interpreter.js] combine: Invalid time object', time);
+      return null;
+    }
+
+    if (time.hour < 0 || time.hour > 23 || time.minute < 0 || time.minute > 59) {
+      console.error('[interpreter.js] combine: Time out of range', time);
+      return null;
+    }
+
+    const [y, m, d] = dateStr.split('-').map(Number);
+
+    // Validate date components
+    if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > 31) {
+      console.error('[interpreter.js] combine: Invalid date components', { y, m, d });
+      return null;
+    }
+
+    const date = new Date(y, m - 1, d, time.hour, time.minute, 0, 0);
+
+    // Validate resulting date
+    if (isNaN(date.getTime())) {
+      console.error('[interpreter.js] combine: Invalid Date created', { y, m, d, time });
+      return null;
+    }
+
+    return date.toISOString();
+  } catch (error) {
+    console.error('[interpreter.js] combine failed:', error);
+    console.error('[interpreter.js] Error name:', error.name);
+    console.error('[interpreter.js] Error message:', error.message);
+    console.error('[interpreter.js] Error stack:', error.stack);
+    console.error('[interpreter.js] Input:', { dateStr, time });
+    return null;
+  }
 }
 
 /* ---------- pengelasan ---------- */
@@ -606,12 +642,55 @@ export function toICS(task, options = {}) {
 }
 
 export function nextOccurrence(iso, repeat) {
-  if (!iso || !RRULE[repeat]) return null;
-  const d = new Date(iso);
-  if (repeat === 'Daily') d.setDate(d.getDate() + 1);
-  else if (repeat === 'Weekdays') { do { d.setDate(d.getDate() + 1); } while (d.getDay() === 0 || d.getDay() === 6); }
-  else if (repeat === 'Weekly') d.setDate(d.getDate() + 7);
-  else if (repeat === 'Monthly') d.setMonth(d.getMonth() + 1);
-  else if (repeat === 'Yearly') d.setFullYear(d.getFullYear() + 1);
-  return d.toISOString();
+  try {
+    console.log('[interpreter.js] nextOccurrence called:', { iso, repeat });
+
+    if (!iso || !RRULE[repeat]) {
+      console.log('[interpreter.js] nextOccurrence: No iso or invalid repeat');
+      return null;
+    }
+
+    // Validate ISO string
+    if (typeof iso !== 'string' || iso.length < 10) {
+      console.error('[interpreter.js] nextOccurrence: Invalid iso string', iso);
+      return null;
+    }
+
+    const d = new Date(iso);
+
+    // Validate parsed date
+    if (isNaN(d.getTime())) {
+      console.error('[interpreter.js] nextOccurrence: Invalid Date from iso', iso);
+      return null;
+    }
+
+    console.log('[interpreter.js] nextOccurrence: Base date:', d.toISOString());
+
+    if (repeat === 'Daily') d.setDate(d.getDate() + 1);
+    else if (repeat === 'Weekdays') {
+      do {
+        d.setDate(d.getDate() + 1);
+      } while (d.getDay() === 0 || d.getDay() === 6);
+    }
+    else if (repeat === 'Weekly') d.setDate(d.getDate() + 7);
+    else if (repeat === 'Monthly') d.setMonth(d.getMonth() + 1);
+    else if (repeat === 'Yearly') d.setFullYear(d.getFullYear() + 1);
+
+    // Validate result
+    if (isNaN(d.getTime())) {
+      console.error('[interpreter.js] nextOccurrence: Invalid Date after calculation');
+      return null;
+    }
+
+    const result = d.toISOString();
+    console.log('[interpreter.js] nextOccurrence result:', result);
+    return result;
+  } catch (error) {
+    console.error('[interpreter.js] nextOccurrence failed:', error);
+    console.error('[interpreter.js] Error name:', error.name);
+    console.error('[interpreter.js] Error message:', error.message);
+    console.error('[interpreter.js] Error stack:', error.stack);
+    console.error('[interpreter.js] Input:', { iso, repeat });
+    return null;
+  }
 }
