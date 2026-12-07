@@ -1,1 +1,14 @@
-{"name":"nemu-js-engines","version":"1.0.0","type":"module","scripts":{"test":"node tests/integration.test.mjs"}}
+{
+  "name": "nemu",
+  "version": "2.0.0",
+  "description": "Tampal satu arahan, dapat tugasan yang jelas. PWA luar talian tanpa pelayan, dwi-bahasa, dengan kiraan hari.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test interpreter.test.mjs && node smoke.mjs",
+    "test:parser": "node --test interpreter.test.mjs",
+    "test:smoke": "node smoke.mjs",
+    "start": "python3 -m http.server 8000"
+  }
+}

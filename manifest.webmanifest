@@ -1,9 +1,17 @@
 {
-  "name": "Nemu Knowledge Mining",
+  "name": "Nemu - Smart Task Manager",
   "short_name": "Nemu",
-  "start_url": "./index.html",
+  "description": "Tampal satu arahan, dapat tugasan yang jelas. PWA dengan countdown dan dwi-bahasa.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f7fb",
-  "theme_color": "#5b55e7",
-  "description": "A task assistant with local interpretation knowledge and learning."
+  "orientation": "portrait-primary",
+  "background_color": "#0a0812",
+  "theme_color": "#0a0812",
+  "lang": "ms",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
 }
