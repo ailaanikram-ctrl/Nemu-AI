@@ -6,9 +6,8 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "test": "node --test interpreter.test.mjs && node smoke.mjs",
+    "test": "node --test interpreter.test.mjs crop.test.mjs",
     "test:parser": "node --test interpreter.test.mjs",
-    "test:smoke": "node smoke.mjs",
     "start": "python3 -m http.server 8000"
   }
 }

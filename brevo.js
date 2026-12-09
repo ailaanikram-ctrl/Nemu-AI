@@ -1,16 +1,33 @@
 'use strict';
 /* Nemu × Brevo — e-mel transaksi tanpa library.
-   Guna fetch terus ke Brevo API. */
+   Guna fetch terus ke Brevo API.
 
+   NOTA: API keys telah dialihkan ke environment variables untuk keselamatan.
+   Sila buat fail .env berdasarkan .env.example */
+
+// Environment variables - akan dimuat dari .env atau build process
 const BREVO_URL = 'https://api.brevo.com/v3';
-const API_KEY   = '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';
+const API_KEY   = import.meta.env?.VITE_BREVO_API_KEY || '';
 
 const SENDER = {
-  name:  'Nemu',
-  email: 'ailaan.ikram@gmail.com', // tukar kepada emel penghantar anda
+  name:  import.meta.env?.VITE_BREVO_SENDER_NAME || 'Nemu',
+  email: import.meta.env?.VITE_BREVO_SENDER_EMAIL || '',
 };
 
+// Validation - pastikan API keys ada sebelum guna
+function validateConfig() {
+  if (!API_KEY || !SENDER.email) {
+    console.warn('[brevo.js] Brevo credentials not configured. Email features disabled.');
+    return false;
+  }
+  return true;
+}
+
 async function brevoApi(path, body) {
+  if (!validateConfig()) {
+    throw new Error('[brevo.js] Brevo not configured. Please set environment variables.');
+  }
+
   const res = await fetch(`${BREVO_URL}${path}`, {
     method: 'POST',
     headers: {
@@ -74,4 +91,9 @@ export async function sendPasswordResetEmail(toEmail, link) {
     `,
     text: `Tetapkan semula kata laluan Nemu anda: ${link}`,
   });
+}
+
+// Export validation function untuk check dari app
+export function isConfigured() {
+  return validateConfig();
 }

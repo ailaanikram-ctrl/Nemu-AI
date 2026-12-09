@@ -35,18 +35,22 @@
 
     <section id="capture" class="view active">
       <div class="hero">
-        <h1 id="captureH1">Satu arahan.<br><span class="accent">Tugasan yang jelas.</span></h1>
-        <p class="muted" id="captureDesc">Berikan arahan, mesej atau nota. Nemu pecahkan jadi tugasan sebenar dan tidak sekali-kali mencipta tarikh yang anda tidak sebut.</p>
+        <h1 id="captureH1">Satu arahan.<br><span class="accent">Satu tugasan yang jelas.</span></h1>
+        <p class="muted" id="captureDesc">Tampal mesej kerja, nota atau fikiran. Nemu pecahkan jadi tugasan sebenar dan tidak sekali-kali mencipta tarikh yang anda tidak sebut.</p>
       </div>
 
-      <div class="card">
+      <div class="card capture-card">
         <label for="input" id="captureLabel">Arahan, mesej atau nota</label>
-        <textarea id="input" rows="7" placeholder=""></textarea>
-        <div class="tags" id="sampleBtns"></div>
-        <div class="actions">
-          <button class="btn ghost" id="clear"></button>
-          <span class="muted sm">Ctrl / ⌘ + Enter</span>
-          <button class="btn primary" id="understand"></button>
+        <textarea id="input" rows="6" placeholder=""></textarea>
+        <div class="capture-bar">
+          <div class="capture-aside">
+            <div id="sampleBtns"></div>
+            <button type="button" class="btn quiet sm" id="clear"></button>
+          </div>
+          <div class="capture-go">
+            <span class="kbd-hint"><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd></span>
+            <button type="button" class="btn primary" id="understand"></button>
+          </div>
         </div>
       </div>
 

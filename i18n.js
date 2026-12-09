@@ -11,8 +11,8 @@ export const TRANSLATIONS = {
     nav_settings: 'Tetapan',
 
     // Capture view
-    capture_title: 'Satu tampalan.',
-    capture_subtitle: 'Tugasan yang jelas.',
+    capture_title: 'Satu arahan.',
+    capture_subtitle: 'Satu tugasan yang jelas.',
     capture_desc: 'Tampal mesej kerja, nota atau fikiran. Nemu pecahkan jadi tugasan sebenar dan tidak sekali-kali mencipta tarikh yang anda tidak sebut.',
     capture_label: 'Arahan, mesej atau nota',
     capture_placeholder: 'Contoh: Submit the daily sales update at 2 PM, 6 PM and 10 PM. Refer to the Daily Sales Record.',
@@ -20,11 +20,7 @@ export const TRANSLATIONS = {
     capture_clear: 'Kosongkan',
 
     // Sample buttons
-    sample_sales: 'Contoh jualan',
-    sample_roles: 'Mesej berperingkat',
-    sample_simple: 'Satu tugasan',
-    sample_vague: 'Tarikh kabur',
-    sample_malay: 'Bahasa Melayu',
+    sample_sales: 'Cuba contoh',
 
     // Today view
     today_title: 'Hari Ini',
@@ -95,6 +91,12 @@ export const TRANSLATIONS = {
     settings_clear_done: 'Padam tugasan siap',
     settings_version: 'Versi',
     settings_privacy: 'Data anda kekal dalam peranti ini.',
+    settings_autobackup: 'Sandaran automatik',
+    settings_autobackup_on: 'Aktif',
+    settings_autobackup_off: 'Tidak aktif',
+    settings_autobackup_sub: 'Disemak setiap 3 saat · {n} salinan dalam peranti',
+    settings_autobackup_download: 'Muat turun',
+    settings_autobackup_full: 'Ruang peranti hampir penuh. Salinan automatik dijeda; guna Muat turun.',
 
     // Preview
     preview_found: 'Nemu jumpa',
@@ -172,8 +174,8 @@ export const TRANSLATIONS = {
     nav_settings: 'Settings',
 
     // Capture view
-    capture_title: 'One paste.',
-    capture_subtitle: 'Clear tasks.',
+    capture_title: 'One instruction.',
+    capture_subtitle: 'One clear task.',
     capture_desc: 'Paste work messages, notes or thoughts. Nemu breaks them into real tasks and never invents dates you didn\'t mention.',
     capture_label: 'Instructions, messages or notes',
     capture_placeholder: 'Example: Submit the daily sales update at 2 PM, 6 PM and 10 PM. Refer to the Daily Sales Record.',
@@ -181,11 +183,7 @@ export const TRANSLATIONS = {
     capture_clear: 'Clear',
 
     // Sample buttons
-    sample_sales: 'Sales example',
-    sample_roles: 'Structured message',
-    sample_simple: 'Single task',
-    sample_vague: 'Vague date',
-    sample_malay: 'Bahasa Melayu',
+    sample_sales: 'Try an example',
 
     // Today view
     today_title: 'Today',
@@ -256,6 +254,12 @@ export const TRANSLATIONS = {
     settings_clear_done: 'Clear completed tasks',
     settings_version: 'Version',
     settings_privacy: 'Your data stays on this device.',
+    settings_autobackup: 'Auto-backup',
+    settings_autobackup_on: 'On',
+    settings_autobackup_off: 'Off',
+    settings_autobackup_sub: 'Checked every 3 seconds · {n} copies on this device',
+    settings_autobackup_download: 'Download',
+    settings_autobackup_full: 'Device storage is nearly full. Auto copies are paused; use Download.',
 
     // Preview
     preview_found: 'Nemu found',
